@@ -5,7 +5,7 @@ import { ThemedSafeAreaView } from '@/components/ThemedSafeAreaView';
 import { ThemedView } from '@/components/ThemedView';
 import { ThemedText } from '@/components/ThemedText';
 import { Button } from '@/components/Button';
-import { ThemeToggleButton } from './ThemeToggleButton';
+import { ThemeToggleButton } from '@/components/ThemeToggleButton';
 import { IconPlayerPlay, IconChartLine, IconSettings } from '@tabler/icons-react-native';
 import { SvgAsset } from '@/components/SvgAssets';
 

@@ -223,12 +223,12 @@ function DottedGridBackground() {
 // ============================================================================
 export default function Home() {
   const { width, height } = useWindowDimensions();
-  const [rightContainerWidth, setRightContainerWidth] = useState(0);
+  const [rightContainerSize, setRightContainerSize] = useState({ width: 0, height: 0 });
   const [isLoading, setIsLoading] = useState(true);
-    const { selectedGames } = useYachane();
+  const { selectedGames } = useYachane();
 
   const progressAnim = useRef(new RNAnimated.Value(0)).current;
-  const isPortrait = height > width;
+  const isPortrait = height >= width;
 
   useEffect(() => {
     RNAnimated.timing(progressAnim, {
@@ -260,8 +260,14 @@ export default function Home() {
     );
   }
 
+  // Calcula o tamanho do SVG respeitando largura E altura disponíveis
+  const baseW = rightContainerSize.width > 0 ? rightContainerSize.width : (isPortrait ? width : width * 0.58);
+  const baseH = rightContainerSize.height > 0 ? rightContainerSize.height : (isPortrait ? height * 0.4 : height * 0.85);
+  const svgWidth = Math.min(baseW * (isPortrait ? 0.65 : 0.72), baseH * 0.95);
+  const svgHeight = svgWidth * 0.85;
+
   return (
-    <ThemedSafeAreaView style={{ flex: 1, paddingVertical: 0 }}>
+    <ThemedSafeAreaView style={{ flex: 1, width: '100%', height: '100%', paddingVertical: 0 }}>
       {/* Botão de alternar tema flutuando no topo direito */}
       <View style={styles.themeButtonWrapper}>
         <ThemeToggleButton />
@@ -269,23 +275,24 @@ export default function Home() {
 
       {/* Conteúdo principal */}
       <View
+        key={isPortrait ? 'portrait' : 'landscape'}
         style={{
           flex: 1,
+          width: '100%',
           flexDirection: isPortrait ? 'column' : 'row',
-          justifyContent: 'space-between',
         }}
       >
         {/* Coluna da Esquerda: Texto com efeito Typing e Botões */}
         <ThemedView
           style={{
-            flex: 1,
-            width: '100%',
-            maxWidth: isPortrait ? '100%' : '42%',
+            flex: isPortrait ? 1 : 0.42,
+            minHeight: 0,
+            minWidth: 0,
           }}
           lightColor="#F7F7F7"
         >
           <ScrollView
-            style={{ flex: 1, width: '100%' }}
+            style={{ flex: 1 }}
             showsVerticalScrollIndicator={false}
             contentContainerStyle={{
               flexGrow: 1,
@@ -296,10 +303,8 @@ export default function Home() {
               gap: isPortrait ? 24 : 32,
             }}
           >
-            {/* Título com efeito de digitação (Bien Venue <-> مرحبا) */}
             <TypingTitle isPortrait={isPortrait} />
 
-            {/* Subtítulo */}
             <ThemedText
               style={{
                 fontFamily: 'Obviously-Demo',
@@ -314,7 +319,6 @@ export default function Home() {
               l’aventure vous attends
             </ThemedText>
 
-            {/* Botões de Ação */}
             <View
               style={{
                 width: '100%',
@@ -326,7 +330,7 @@ export default function Home() {
                 onPress={() => {
                   const firstGame = selectedGames[0];
                   router.replace(
-                    firstGame?.href ?? "/games/ayla/settings/SettingsScreen"
+                    firstGame?.href ?? '/games/ayla/settings/SettingsScreen'
                   );
                 }}
                 style={styles.Button}
@@ -342,7 +346,7 @@ export default function Home() {
 
               <Button
                 onPress={() => {
-                  router.replace("/games/yachane/book");
+                  router.replace('/games/yachane/book');
                 }}
                 style={styles.Button}
               >
@@ -357,7 +361,7 @@ export default function Home() {
 
               <Button
                 onPress={() => {
-                  router.replace("/games/yachane/settings/SettingsScreen");
+                  router.replace('/games/yachane/settings/SettingsScreen');
                 }}
                 style={styles.Button}
               >
@@ -376,26 +380,25 @@ export default function Home() {
         {/* Coluna da Direita: Dotted Grid + Ícones Flutuantes + DinoBoy Centralizado */}
         <View
           style={{
-            flex: isPortrait ? 0.75 : 1,
-            width: '100%',
-            maxWidth: isPortrait ? '100%' : '58%',
-            justifyContent: 'center', // <-- Centraliza verticalmente o SVG
-            alignItems: 'center',     // <-- Centraliza horizontalmente o SVG
+            flex: isPortrait ? 0.75 : 0.58,
+            minHeight: 0,
+            minWidth: 0,
+            justifyContent: 'center',
+            alignItems: 'center',
             overflow: 'hidden',
           }}
           onLayout={(event: LayoutChangeEvent) => {
-            setRightContainerWidth(event.nativeEvent.layout.width);
+            const { width: w, height: h } = event.nativeEvent.layout;
+            setRightContainerSize({ width: w, height: h });
           }}
         >
-          {/* Fundo pontilhado e ícones animados */}
           <DottedGridBackground />
 
-          {/* Ilustração Principal Centralizada */}
-          {rightContainerWidth > 0 && (
+          {svgWidth > 0 && (
             <SvgAsset
               name="DinoBoyOnABookSvg"
-              width={isPortrait ? rightContainerWidth * 0.65 : rightContainerWidth * 0.72}
-              height={(isPortrait ? rightContainerWidth * 0.65 : rightContainerWidth * 0.72) * 0.85}
+              width={svgWidth}
+              height={svgHeight}
             />
           )}
         </View>
@@ -407,8 +410,8 @@ export default function Home() {
 const styles = StyleSheet.create({
   themeButtonWrapper: {
     position: 'absolute',
-    top: 12,
-    right: 16,
+    top: 54,
+    right: 46,
     zIndex: 20,
   },
   typingContainer: {

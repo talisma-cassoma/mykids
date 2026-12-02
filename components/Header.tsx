@@ -51,7 +51,10 @@ export interface GameHeaderProps {
     validate?: {
         isActive: boolean;
         onValidate?: (isValid: boolean) => void;
-    };    
+    }; 
+    progressBar?: {
+        isActive: boolean;
+    } 
 }
 
 const buildValidationChallenge = () => {
@@ -77,6 +80,7 @@ export function GameHeader({
     score,
     playAndPauseButton,
     validate,
+    progressBar,
 }: GameHeaderProps) {
     const { mode } = useGameControls()
      const { speak } = useSpeech();
@@ -120,9 +124,6 @@ export function GameHeader({
 
     return (
         <View style={s.container}>
-            
-            {/* <ProgressBar /> */}
-
             <ThemedView style={s.headerBar} darkColor="#333" lightColor="#FFFFFF">
                 {/* Left Avatar (Current Profile) */}
                 <TouchableOpacity
@@ -180,7 +181,9 @@ export function GameHeader({
             </ThemedView>
 
             <View style={{ flexDirection: "row-reverse", width: "100%", justifyContent: "space-between", marginBottom:20, paddingHorizontal: "10%", paddingVertical: 12, alignItems: "center", gap: 20 }}>
-            
+                 
+                 {progressBar && <ProgressBar />}
+
                 {(playAndPauseButton?.isActive
                     && playAndPauseButton.resumeStatus !== undefined
                     && playAndPauseButton.onToggle !== undefined) && (

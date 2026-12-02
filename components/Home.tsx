@@ -6,14 +6,14 @@ import { ThemedView } from '@/components/ThemedView';
 import { ThemedText } from '@/components/ThemedText';
 import { Button } from '@/components/Button';
 import { ThemeToggleButton } from '@/components/ThemeToggleButton';
-import { IconPlayerPlay, IconChartLine, IconSettings } from '@tabler/icons-react-native';
+import { IconPlayerPlay, IconChartLine, IconSettings, IconChartHistogram } from '@tabler/icons-react-native';
 import { SvgAsset } from '@/components/SvgAssets';
 
 export default function Home() {
     const { width, height } = useWindowDimensions();
     const [rightContainerWidth, setRightContainerWidth] = useState(0);
     const [isLoading, setIsLoading] = useState(true);
-    
+
     // Animação da barra de progresso (0 a 100%)
     const progressAnim = useRef(new Animated.Value(0)).current;
 
@@ -83,7 +83,7 @@ export default function Home() {
                         width: '100%',
                         maxWidth: isPortrait ? '100%' : '45%',
                     }}
-                    lightColor="#F9F9F9"
+
                 >
                     <ScrollView
                         style={{ flex: 1, width: '100%' }}
@@ -107,7 +107,10 @@ export default function Home() {
                                 textAlign: 'center',
                             }}
                         >
-                            MyKIDS:{'\n'}lets learn today
+                            <ThemedText style={{
+                                fontSize: isPortrait ? 42 : 48,
+                                lineHeight: isPortrait ? 54 : 69,
+                            }}> MyKIDS:</ThemedText>{'\n'}Apprendre avec le{'\n'}sourire!
                         </ThemedText>
 
                         {/* Subtítulo / Descrição */}
@@ -119,8 +122,8 @@ export default function Home() {
                                 textAlign: 'center',
                             }}
                         >
-                            Sélectionne une option la dessous{'\n'}
-                            et explore!{'\n'}
+                            Sélectionnez une option la dessous{'\n'}
+                            et explorez!{'\n'}
                             l’aventure vous attends
                         </ThemedText>
 
@@ -141,7 +144,20 @@ export default function Home() {
                                     style={{ fontFamily: 'Obviously-Demo', fontSize: 16 }}
                                     color="#000000"
                                 >
-                                    play
+                                    commencer
+                                </Button.Title>
+                            </Button>
+
+                            <Button
+                                onPress={() => console.log("Statistics pressed")}
+                                style={styles.Button}
+                            >
+                                <Button.Icon icon={IconChartHistogram} color="#0D0D0D" />
+                                <Button.Title
+                                    style={{ fontFamily: 'Obviously-Demo', fontSize: 16 }}
+                                    color="#000000"
+                                >
+                                    statistiques
                                 </Button.Title>
                             </Button>
 
@@ -158,18 +174,7 @@ export default function Home() {
                                 </Button.Title>
                             </Button>
 
-                            <Button
-                                onPress={() => console.log("Statistics pressed")}
-                                style={styles.Button}
-                            >
-                                <Button.Icon icon={IconChartLine} color="#0D0D0D" />
-                                <Button.Title
-                                    style={{ fontFamily: 'Obviously-Demo', fontSize: 16 }}
-                                    color="#000000"
-                                >
-                                    statistics
-                                </Button.Title>
-                            </Button>
+
                         </View>
                     </ScrollView>
                 </ThemedView>

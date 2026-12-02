@@ -406,6 +406,9 @@ export default function CountingNotebookGameScreen() {
             avatarSvgName: "DinoProfileAvatarSvg",
             startScreenRoute: "/games/yachane/StartScreen",
           }}
+          progressBar={{
+            isActive: placedNumbers.length > 0,
+          }}
         />
 
         <DropProvider>

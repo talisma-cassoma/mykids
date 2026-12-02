@@ -267,12 +267,10 @@ export default function Home() {
   const svgHeight = svgWidth * 0.85;
 
   return (
-    <ThemedSafeAreaView style={{ flex: 1, width: '100%', height: '100%', paddingVertical: 0 }}>
-      {/* Botão de alternar tema flutuando no topo direito */}
-      <View style={styles.themeButtonWrapper}>
-        <ThemeToggleButton />
-      </View>
-
+    <ThemedSafeAreaView 
+    backIcon={true}
+    theme={true}
+    style={{ flex: 1, width: '100%', height: '100%', paddingVertical: 0 }}>
       {/* Conteúdo principal */}
       <View
         key={isPortrait ? 'portrait' : 'landscape'}
@@ -288,8 +286,7 @@ export default function Home() {
             flex: isPortrait ? 1 : 0.42,
             minHeight: 0,
             minWidth: 0,
-          }}
-          lightColor="#F7F7F7"
+          }}    
         >
           <ScrollView
             style={{ flex: 1 }}
@@ -314,8 +311,8 @@ export default function Home() {
                 opacity: 0.85,
               }}
             >
-              Sélectionne une option la dessous{'\n'}
-              et explore!{'\n'}
+              Sélectionnez une option la dessous{'\n'}
+              et explorez!{'\n'}
               l’aventure vous attends
             </ThemedText>
 
@@ -329,8 +326,7 @@ export default function Home() {
               <Button
                 onPress={() => {
                   const firstGame = selectedGames[0];
-                  router.replace(
-                    firstGame?.href ?? '/games/ayla/settings/SettingsScreen'
+                  router.replace('/games/yachane/readingGame'
                   );
                 }}
                 style={styles.Button}

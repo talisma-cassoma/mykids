@@ -8,7 +8,7 @@ import LinearGradient from 'react-native-linear-gradient';
 import { useGame } from "@/context/YachaneContext";
 import { Pillar } from "@/components/Pillar"
 import { ThemedText } from '@/components/ThemedText';
-import { IconSearch, IconBlocks, IconBrandYoutubeKids, IconEdit, IconHandMove } from "@tabler/icons-react-native"
+import { IconSearch, IconBlocks, IconBrandYoutubeKids, IconEdit, IconHandMove, IconArrowLeft } from "@tabler/icons-react-native"
 import { Colors } from "@/constants/Colors";
 
 export default function StartScreen() {
@@ -22,24 +22,29 @@ export default function StartScreen() {
   const shadowColor = mode === "dark" ? Colors.dark.background : Colors.light.background;
 
   return (
-    <ThemedSafeAreaView style={styles.safeArea} >
-      <View style={{width:"100%", paddingHorizontal:28,}}>
-      <GameHeader
-        trophiesCount={12}
-        coinsCount={45}
-        settingsRoute="/games/ayla/settings/SettingsScreen"
-        currentProfile={{
-          name: "Ayla",
-          avatarSvgName: "PrincessProfileAvatarSvg",
-          startScreenRoute: "/games/ayla/StartScreen",
-        }}
-        otherProfile={{
-          name: "Dino",
-          avatarSvgName: "DinoProfileAvatarSvg",
-          startScreenRoute: "/games/yachane/StartScreen",
-        }}
-        validate={{ isActive: false }}
-      />
+    <ThemedSafeAreaView
+      style={styles.safeArea} >
+      <View style={{ width: "100%", paddingHorizontal: 28, }}>
+        <TouchableOpacity style={{ width: 40, height: 40, backgroundColor: "transparent" }}
+          onPress={() => router.replace("/select-profile")}>
+          <IconArrowLeft color={Colors[mode].icon} style={{ alignSelf: "flex-start" }} />
+        </TouchableOpacity>
+        <GameHeader
+          trophiesCount={12}
+          coinsCount={45}
+          settingsRoute="/games/ayla/settings/SettingsScreen"
+          currentProfile={{
+            name: "Ayla",
+            avatarSvgName: "PrincessProfileAvatarSvg",
+            startScreenRoute: "/games/ayla/StartScreen",
+          }}
+          otherProfile={{
+            name: "Dino",
+            avatarSvgName: "DinoProfileAvatarSvg",
+            startScreenRoute: "/games/yachane/StartScreen",
+          }}
+          validate={{ isActive: false }}
+        />
       </View>
       {/* <TouchableOpacity
         onPress={() => {
@@ -67,70 +72,70 @@ export default function StartScreen() {
             <View style={[styles.innerShadowOverlay, { shadowColor }]}>
 
               {/* Trilha Isométrica em zigue-zague usando offsets horizontais */}
-             <View style={[styles.pillarWrapper,{ transform: [{ translateX: 40 }], zIndex: activePillar === 0 ? 10 : 1 }]}>
+              <View style={[styles.pillarWrapper, { transform: [{ translateX: 40 }], zIndex: activePillar === 0 ? 10 : 1 }]}>
                 <Pillar
-                  message="aprendre a compter avec les titounis"
-                  link= "/games/ayla/game1"
+                  message="apprendre a compter avec les titounis"
+                  link="/games/ayla/game1"
                   pillar="PillarCubeSmSvg"
                   status={activePillar === 0 ? "clicked" : "idle"}
                   onPress={() => setActivePillar(0)}
                 >
                   <Pillar.Collectible style={{ flexDirection: "row" }}>
                     <ThemedText darkColor="#FFFFFF" >123</ThemedText>
-                    <IconBrandYoutubeKids size={20} color={mode === "dark" ? "#FFFFFF": "#333"}  />
+                    <IconBrandYoutubeKids size={20} color={mode === "dark" ? "#FFFFFF" : "#333"} />
                   </Pillar.Collectible>
                 </Pillar>
               </View>
 
-              <View style={[styles.pillarWrapper,{ transform: [{ translateX: -30 }] , zIndex: activePillar === 1 ? 10 : 1 }]}>
+              <View style={[styles.pillarWrapper, { transform: [{ translateX: -30 }], zIndex: activePillar === 1 ? 10 : 1 }]}>
                 <Pillar
                   message="trouvez le chiffre"
-                  link= "/games/ayla/game2"
+                  link="/games/ayla/game2"
                   pillar="PillarCylinderSmSvg"
                   status={activePillar === 1 ? "clicked" : "idle"}
                   onPress={() => setActivePillar(1)}
                 >
                   <Pillar.Collectible style={{ flexDirection: "row" }}>
-                   <ThemedText darkColor="#FFFFFF" >123</ThemedText>
-                    <IconSearch size={20} color={mode === "dark" ? "#FFFFFF": "#333"}  />
+                    <ThemedText darkColor="#FFFFFF" >123</ThemedText>
+                    <IconSearch size={20} color={mode === "dark" ? "#FFFFFF" : "#333"} />
                   </Pillar.Collectible>
                 </Pillar>
               </View>
 
-              <View style={[{ transform: [{ translateX: 20 }] , zIndex: activePillar === 2 ? 10 : 1 }]}>
+              <View style={[{ transform: [{ translateX: 20 }], zIndex: activePillar === 2 ? 10 : 1 }]}>
                 <Pillar
                   message="organizez les chiffres"
-                  link= "/games/ayla/game3"
+                  link="/games/ayla/game3"
                   pillar="PillarCylinderSmSvg"
                   status={activePillar === 2 ? "clicked" : "idle"}
                   onPress={() => setActivePillar(2)}
                 >
                   <Pillar.Collectible style={{ flexDirection: "row" }}>
-                    <IconBlocks size={20} color={mode === "dark" ? "#FFFFFF": "#333"}   />
-                    <IconHandMove size={20} color={mode === "dark" ? "#FFFFFF": "#333"}  />
+                    <IconBlocks size={20} color={mode === "dark" ? "#FFFFFF" : "#333"} />
+                    <IconHandMove size={20} color={mode === "dark" ? "#FFFFFF" : "#333"} />
                   </Pillar.Collectible>
                 </Pillar>
               </View>
 
-              <View style={[styles.pillarWrapper,{ transform: [{ translateX: -40 }] , zIndex: activePillar === 3 ? 10 : 1 }]}>
+              <View style={[styles.pillarWrapper, { transform: [{ translateX: -40 }], zIndex: activePillar === 3 ? 10 : 1 }]}>
                 <Pillar
                   message="Ecrivons les chiffres"
-                  link= "/games/ayla/game4"
+                  link="/games/ayla/game4"
                   pillar="PillarCylinderSmSvg"
                   status={activePillar === 3 ? "clicked" : "idle"}
                   onPress={() => setActivePillar(3)}
                 >
                   <Pillar.Collectible style={{ flexDirection: "row" }}>
                     <ThemedText darkColor="#FFFFFF"  >123</ThemedText>
-                    <IconEdit size={20} color={mode === "dark" ? "#FFFFFF": "#333"}   />
+                    <IconEdit size={20} color={mode === "dark" ? "#FFFFFF" : "#333"} />
                   </Pillar.Collectible>
                 </Pillar>
               </View>
 
-              <View style={[styles.pillarWrapper,{ transform: [{ translateX: 10 }], zIndex: activePillar === 4 ? 10 : 1 }]}>
+              <View style={[styles.pillarWrapper, { transform: [{ translateX: 10 }], zIndex: activePillar === 4 ? 10 : 1 }]}>
                 <Pillar
                   message="C'est l'heure du test!"
-                    link= "/games/ayla/game5"
+                  link="/games/ayla/game5"
                   pillar="PillarCubeLgSvg"
                   collectibles='TestSvg'
                   status={activePillar === 4 ? "clicked" : "idle"}
@@ -138,10 +143,10 @@ export default function StartScreen() {
                 />
               </View>
 
-              <View style={[styles.pillarWrapper,{ transform: [{ translateX: -20 }] , zIndex: activePillar === 5 ? 10 : 1 }]}>
+              <View style={[styles.pillarWrapper, { transform: [{ translateX: -20 }], zIndex: activePillar === 5 ? 10 : 1 }]}>
                 <Pillar
                   message="verifions les points"
-                  link= "/games/ayla/EndScreen"
+                  link="/games/ayla/EndScreen"
                   pillar="PillarCylinderLgSvg"
                   collectibles='TrophySvg'
                   status={activePillar === 5 ? "clicked" : "idle"}
@@ -200,7 +205,7 @@ const styles = StyleSheet.create({
     width: 100,
     borderRadius: 8,
   },
-  pillarWrapper:{
+  pillarWrapper: {
     paddingVertical: 16,
   }
 });

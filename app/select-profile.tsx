@@ -65,18 +65,10 @@ export default function SelectProfile() {
     }, []);
 
     return (
-        <ThemedSafeAreaView style={{ flex: 1, paddingVertical: 0 }}>
-            {/* Cabeçalho */}
-            <View style={{ flexDirection: "row", width: "100%", justifyContent: "space-between", height: "auto", paddingHorizontal: 16 }}>
-                <TouchableOpacity
-                    style={{ width: 40, height: 40, backgroundColor: "transparent", alignItems: "center", justifyContent: "center" }}
-                    onPress={() => router.replace("/")}
-                >
-                    <IconArrowLeft color={Colors[mode].icon} />
-                </TouchableOpacity>
-                <ThemeToggleButton />
-            </View>
-            
+        <ThemedSafeAreaView 
+        theme={true}
+        backIcon={true}
+        style={{ flex: 1, paddingVertical: 0 }}>        
             <View
                 style={{
                     flex: 1,

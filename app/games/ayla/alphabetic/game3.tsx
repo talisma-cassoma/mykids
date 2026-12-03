@@ -458,8 +458,8 @@ export default function SequenceNotebookGameScreen() {
     <GestureHandlerRootView style={styles.rootView}>
       <ThemedSafeAreaView darkColor="#1e1d1d" style={styles.safeArea}>
         <GameHeader
-          trophiesCount={5}
-          coinsCount={4}
+          trophiesCount={0}
+          coinsCount={0}
           settingsRoute="/games/ayla/settings/SettingsScreen"
           scoringRoute="/games/ayla/EndScreen"
           currentProfile={{

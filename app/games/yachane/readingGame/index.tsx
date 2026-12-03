@@ -728,8 +728,8 @@ export default function OrganizeArabicStoryTitleScreen() {
         style={styles.safeArea}
       >
         <GameHeader
-          trophiesCount={5}
-          coinsCount={4}
+          trophiesCount={0}
+          coinsCount={0}
           settingsRoute="/games/ayla/settings/SettingsScreen"
           scoringRoute="/games/yachane/EndScreen"
           currentProfile={{

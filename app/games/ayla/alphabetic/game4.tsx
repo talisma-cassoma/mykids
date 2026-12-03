@@ -726,7 +726,7 @@ export default function WaypointTracingApp({
             resetTrace();
             setCurrentIndex((previous) => previous + 1);
         } else {
-            router.push('/games/ayla/alphabetic/game5');
+            router.replace('/games/ayla/alphabetic/game5');
             //nextStage();
         }
     };

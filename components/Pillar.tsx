@@ -205,7 +205,7 @@ function PillarComponent({
         if (onEnter) {
             onEnter();
         } else if (link) {
-            router.push(link);
+            router.replace(link);
         }
     };
 

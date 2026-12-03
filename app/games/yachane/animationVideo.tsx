@@ -46,7 +46,7 @@ export default function LearnTheNumbers() {
         },
       ]);
       //nextStage();
-      router.push("/games/yachane/game7");
+      router.replace("/games/yachane/game7");
     },
     [gameTitle, hasFinished, nextStage, setGameScore]
   );

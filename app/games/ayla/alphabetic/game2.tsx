@@ -145,7 +145,7 @@ export default function SequenceGameScreen() {
                 duration: TimerConverter(Math.max(1, Math.round(finalScore * 4))),
             },
         ]);
-        router.push("/games/ayla/alphabetic/game3");
+        router.replace("/games/ayla/alphabetic/game3");
         //nextStage();
     }, [gameTitle, hasFinished, nextStage, setGameScore, wrongAnswers]);
 

@@ -542,7 +542,7 @@ export default function SequenceNotebookGameScreen() {
               borderRadius: 24,
             }}
             onPress={() => 
-              router.push("/games/ayla/alphabetic/game4")
+              router.replace("/games/ayla/alphabetic/game4")
             //  nextStage()
             }
           >

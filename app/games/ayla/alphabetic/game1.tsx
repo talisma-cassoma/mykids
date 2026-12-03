@@ -63,7 +63,7 @@ export default function LearnTheNumbers() {
         },
       ]);
       //
-      router.push("/games/ayla/alphabetic/game2");
+      router.replace("/games/ayla/alphabetic/game2");
       //nextStage();
     },
     [gameTitle, hasFinished, nextStage, setGameScore]

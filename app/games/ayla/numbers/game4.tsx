@@ -1002,7 +1002,7 @@ export default function WaypointTracingApp({
                     resumeStatus: isPaused ? 'paused' : 'playing',
                     onToggle: handleTogglePause,
                 }}
-                trophiesCount={12}
+                trophiesCount={0}
                 //coinsCount={45}
                 settingsRoute="/games/ayla/settings/SettingsScreen"
           scoringRoute="/games/ayla/EndScreen"

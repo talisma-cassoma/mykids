@@ -72,7 +72,7 @@ const DRAG_ZONE_POSITIONS: Record<string, { x: number; y: number }> = {
   F: { x: 0.52, y: 0.54 },
   G: { x: 0.39, y: 0.60 },
   H: { x: 0.61, y: 0.60 },
-  I: { x: 0.51, y: 0.80 },
+  I: { x: 0.55, y: 0.80 },
   J: { x: 0.12, y: 0.16 },
   K: { x: 0.24, y: 0.22 },
   L: { x: 0.35, y: 0.14 },
@@ -471,9 +471,6 @@ export default function SequenceNotebookGameScreen() {
             name: "Dino",
             avatarSvgName: "DinoProfileAvatarSvg",
             startScreenRoute: "/games/yachane/StartScreen",
-          }}
-          progressBar={{
-            isActive: placedItems.length > 0,
           }}
         />
 

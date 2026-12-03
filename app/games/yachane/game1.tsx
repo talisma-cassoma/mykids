@@ -220,7 +220,7 @@ export default function MactchingWordsGameScreen() {
           total: totalWords,
         }} 
         
-          trophiesCount={12}
+          trophiesCount={0}
           //coinsCount={45}
           settingsRoute="/games/ayla/settings/SettingsScreen"
           scoringRoute="/games/yachane/EndScreen"

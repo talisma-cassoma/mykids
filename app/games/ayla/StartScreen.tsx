@@ -48,7 +48,7 @@ export default function StartScreen() {
           <IconArrowLeft color={Colors[mode].icon} style={styles.backIcon} />
         </TouchableOpacity>
         <GameHeader
-          trophiesCount={12}
+          trophiesCount={0}
           //coinsCount={45}
           settingsRoute="/games/ayla/settings/SettingsScreen"
           scoringRoute="/games/ayla/EndScreen"

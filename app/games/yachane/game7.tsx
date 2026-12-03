@@ -298,7 +298,7 @@ export default function MultiplicationGameScreen() {
                         total: INITIAL_HEALTH_POINTS,
                     }}
 
-                    trophiesCount={12}
+                    trophiesCount={0}
                     //coinsCount={45}
                     settingsRoute="/games/ayla/settings/SettingsScreen"
           scoringRoute="/games/yachane/EndScreen"
@@ -341,7 +341,7 @@ export default function MultiplicationGameScreen() {
                     current: healthPoints,
                     total: INITIAL_HEALTH_POINTS,
                 }}
-                trophiesCount={12}
+                trophiesCount={0}
                 //coinsCount={45}
                 settingsRoute="/games/ayla/settings/SettingsScreen"
           scoringRoute="/games/yachane/EndScreen"

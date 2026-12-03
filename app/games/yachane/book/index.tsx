@@ -237,7 +237,7 @@ export default function BookLessonScreen() {
         <ThemedSafeAreaView style={styles.screen}>
             <GameHeader
                 gameDescription="Les leçons du livre"
-                trophiesCount={12}
+                trophiesCount={0}
                 //coinsCount={45}
                 settingsRoute="/games/ayla/settings/SettingsScreen"
           scoringRoute="/games/yachane/EndScreen"

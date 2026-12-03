@@ -76,7 +76,7 @@ export default function LearnTheNumbers() {
   const commonHeader = (
     <GameHeader
       gameDescription={gameTitle}
-      trophiesCount={12}
+      trophiesCount={0}
       //coinsCount={45}
       settingsRoute="/games/ayla/settings/SettingsScreen"
       scoringRoute="/games/ayla/EndScreen"

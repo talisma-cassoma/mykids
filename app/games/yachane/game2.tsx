@@ -131,7 +131,7 @@ export default function FindTheWordGameScreen() {
                     mode: "increasing",
                     time: time,
                 }}
-                trophiesCount={12}
+                trophiesCount={0}
                 //coinsCount={45}
                 settingsRoute="/games/ayla/settings/SettingsScreen"
           scoringRoute="/games/yachane/EndScreen"

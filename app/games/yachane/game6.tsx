@@ -232,7 +232,7 @@ const vocabularyIndex = useMemo(() => {
           current: currentIndex,
           total: sentences.length,
         }}
-        trophiesCount={12}
+        trophiesCount={0}
           //coinsCount={45}
           settingsRoute="/games/ayla/settings/SettingsScreen"
           scoringRoute="/games/yachane/EndScreen"

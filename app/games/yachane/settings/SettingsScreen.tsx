@@ -27,7 +27,7 @@ export default function SettingsScreen() {
       {/* Retour */}
       <View style={{ flexDirection: "row", width: "100%", justifyContent: "space-between", height: "auto" }}>
         <TouchableOpacity style={{ width: 40, height: 40, backgroundColor: "transparent", alignItems: "center", justifyContent: "center" }}
-          onPress={() => router.replace("/games/yachane/StartScreen")}>
+          onPress={() => router.replace("/games/yachane/home")}>
           <IconArrowLeft color={Colors[mode].icon} />
         </TouchableOpacity>
         <ThemeToggleButton />

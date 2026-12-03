@@ -1,0 +1,11 @@
+#rodar prebuild
+npx expo prebuild --platform android --clean
+
+#rodar build
+npx expo run:android
+
+#comando pra fazer o build local e offline: 
+eas build -p android --local --output=app.apk --profile preview
+
+#comando pra fazer o build no eas(online): 
+eas build -p android --profile preview

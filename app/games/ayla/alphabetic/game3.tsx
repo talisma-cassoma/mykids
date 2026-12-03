@@ -5,9 +5,9 @@ import {
   TouchableOpacity,
   View,
   useWindowDimensions,
-  Text
+  Text,
 } from "react-native";
-import { IconCheck, IconArrowNarrowRight, IconPlayerPause, IconPlayerPlay } from "@tabler/icons-react-native";
+import { IconArrowNarrowRight } from "@tabler/icons-react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import Animated, {
   useAnimatedRef,
@@ -19,28 +19,77 @@ import { DropProvider, Draggable, Droppable } from "react-native-reanimated-dnd"
 import { GameHeader } from "@/components/Header";
 import { ThemedSafeAreaView } from "@/components/ThemedSafeAreaView";
 import { ThemedText } from "@/components/ThemedText";
-//import { ThemedView } from "@/components/ThemedView";
 import { useAyla } from "@/context/AylaContext";
 import { TimerConverter, useSpeech } from "@/utils/lessons";
+import { router } from "expo-router";
 
-const MIN_NUMBER = 1;
-const MAX_NUMBER = 9; // Matches 1–9 in the reference UI (change to 10 if needed)
-const TOTAL_NUMBERS = MAX_NUMBER - MIN_NUMBER + 1;
+type SequenceItem = number | string;
+
+// Hardcoded sequence input (swap to [1, 2, 3, 4, 5, 6, 7, 8, 9] for numbers)
+// Hardcoded sequence input (swap to [1, 2, 3, ..., 9] for numbers)
+const SEQUENCE_ITEMS: readonly SequenceItem[] = [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "F",
+  "G",
+  "H",
+  "I",
+  "J",
+  "K",
+  "L",
+  "M",
+  "N",
+  "O",
+  "P",
+  "Q",
+  "R",
+  "S",
+  "T",
+  "U",
+  "V",
+  "W",
+  "X",
+  "Y",
+  "Z",
+];
+
+const GAME_MODE: "numbers" | "letters" = "letters";
+const TOTAL_ITEMS = SEQUENCE_ITEMS.length;
 
 /**
  * Editable relative coordinates (0 to 1) inside the drag zone.
- * You can freely adjust `x` and `y` for each number to reposition it anywhere in the drag area.
+ * Keyed by each hardcoded item in SEQUENCE_ITEMS.
  */
-const DRAG_ZONE_POSITIONS: Record<number, { x: number; y: number }> = {
-  1: { x: 0.49, y: 0.08 },
-  2: { x: 0.48, y: 0.28 },
-  3: { x: 0.52, y: 0.28 },
-  4: { x: 0.42, y: 0.34 },
-  5: { x: 0.48, y: 0.54 },
-  6: { x: 0.52, y: 0.54 },
-  7: { x: 0.39, y: 0.60 },
-  8: { x: 0.61, y: 0.60 },
-  9: { x: 0.51, y: 0.80 },
+const DRAG_ZONE_POSITIONS: Record<string, { x: number; y: number }> = {
+  A: { x: 0.49, y: 0.08 },
+  B: { x: 0.48, y: 0.28 },
+  C: { x: 0.52, y: 0.28 },
+  D: { x: 0.42, y: 0.34 },
+  E: { x: 0.48, y: 0.54 },
+  F: { x: 0.52, y: 0.54 },
+  G: { x: 0.39, y: 0.60 },
+  H: { x: 0.61, y: 0.60 },
+  I: { x: 0.51, y: 0.80 },
+  J: { x: 0.12, y: 0.16 },
+  K: { x: 0.24, y: 0.22 },
+  L: { x: 0.35, y: 0.14 },
+  M: { x: 0.65, y: 0.15 },
+  N: { x: 0.76, y: 0.24 },
+  O: { x: 0.88, y: 0.16 },
+  P: { x: 0.15, y: 0.42 },
+  Q: { x: 0.28, y: 0.48 },
+  R: { x: 0.72, y: 0.46 },
+  S: { x: 0.85, y: 0.42 },
+  T: { x: 0.14, y: 0.68 },
+  U: { x: 0.26, y: 0.74 },
+  V: { x: 0.38, y: 0.78 },
+  W: { x: 0.64, y: 0.76 },
+  X: { x: 0.76, y: 0.68 },
+  Y: { x: 0.87, y: 0.78 },
+  Z: { x: 0.50, y: 0.92 },
 };
 
 const NOTEBOOK_LINE_COUNT = 10;
@@ -72,10 +121,11 @@ function useNotebookMetrics(): NotebookMetrics {
   }, [width, height]);
 }
 
-function formatCentisecondTimer(seconds: number): string {
-  const mins = Math.floor(seconds / 60);
-  const secs = seconds % 60;
-  return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}0`;
+function formatSpeechText(value: SequenceItem): string {
+  if (value === 8) {
+    return "huite";
+  }
+  return `${value}`;
 }
 
 /**
@@ -84,20 +134,19 @@ function formatCentisecondTimer(seconds: number): string {
  */
 const RuledNotebookSheet = ({
   metrics,
-  placedNumbers,
-  currentExpectedNumber,
+  placedItems,
+  currentExpectedIndex,
   onDrop,
-  onSpeakCurrentNumber,
+  onSpeakCurrentItem,
 }: {
   metrics: NotebookMetrics;
-  placedNumbers: number[];
-  currentExpectedNumber: number;
-  onDrop: (draggedValue: number, targetSlot: number) => void;
-  onSpeakCurrentNumber: () => void;
+  placedItems: SequenceItem[];
+  currentExpectedIndex: number;
+  onDrop: (draggedValue: SequenceItem, targetSlotIndex: number) => void;
+  onSpeakCurrentItem: () => void;
 }) => {
   const { sheetWidth, lineSpacing, marginLeft, isTablet } = metrics;
   const totalHeight = NOTEBOOK_LINE_COUNT * lineSpacing;
-  // Each slot occupies one inter-line gap instead of a ruled line.
   const slotHeight = lineSpacing;
 
   return (
@@ -144,37 +193,36 @@ const RuledNotebookSheet = ({
           },
         ]}
       >
-        {Array.from({ length: TOTAL_NUMBERS }, (_, index) => {
-          const slotNumber = MIN_NUMBER + index;
-          const isPlaced = placedNumbers.includes(slotNumber);
-          const isCurrent = slotNumber === currentExpectedNumber;
+        {SEQUENCE_ITEMS.map((expectedItem, slotIndex) => {
+          const isPlaced = placedItems.includes(expectedItem);
+          const isCurrent = slotIndex === currentExpectedIndex;
 
           return (
             <Droppable
-              key={`number-slot-${slotNumber}`}
-              droppableId={`number-slot-${slotNumber}`}
+              key={`sequence-slot-${slotIndex}-${String(expectedItem)}`}
+              droppableId={`sequence-slot-${slotIndex}`}
               capacity={1}
               dropDisabled={isPlaced}
               dropAlignment="center"
-              style={[styles.numberDropSlotWrapper, { height: slotHeight }]}
-              activeStyle={styles.numberDropSlotHover}
-              onDrop={(dragged: number) => onDrop(Number(dragged), slotNumber)}
+              style={[styles.sequenceDropSlotWrapper, { height: slotHeight }]}
+              activeStyle={styles.sequenceDropSlotHover}
+              onDrop={(dragged: SequenceItem) => onDrop(dragged, slotIndex)}
             >
               <Pressable
-                onPress={onSpeakCurrentNumber}
+                onPress={onSpeakCurrentItem}
                 style={[
-                  styles.numberDropSlot,
+                  styles.sequenceDropSlot,
                   { height: slotHeight - 2 },
-                  isCurrent && styles.numberDropSlotActive,
+                  isCurrent && styles.sequenceDropSlotActive,
                 ]}
               >
                 <ThemedText
                   style={[
-                    styles.numberGlyph,
-                    isTablet && styles.numberGlyphTablet,
+                    styles.sequenceGlyph,
+                    isTablet && styles.sequenceGlyphTablet,
                   ]}
                 >
-                  {isPlaced ? slotNumber : ""}
+                  {isPlaced ? String(expectedItem) : ""}
                 </ThemedText>
               </Pressable>
             </Droppable>
@@ -186,24 +234,26 @@ const RuledNotebookSheet = ({
 };
 
 /**
- * Draggable number positioned using the coordinates in DRAG_ZONE_POSITIONS
+ * Draggable sequence item positioned using the coordinates in DRAG_ZONE_POSITIONS
  */
-const ScatteredNumberToken = ({
+const ScatteredSequenceToken = ({
   value,
   position,
   zoneSize,
   isTablet,
-  isDraggingNumber,
+  isDraggingItem,
   dragBoundsRef,
   onDragStateChange,
+  onSpeak,
 }: {
-  value: number;
+  value: SequenceItem;
   position: { x: number; y: number };
   zoneSize: { width: number; height: number };
   isTablet: boolean;
-  isDraggingNumber: SharedValue<boolean>;
+  isDraggingItem: SharedValue<boolean>;
   dragBoundsRef: React.RefObject<View | Animated.View | null>;
   onDragStateChange: (dragging: boolean) => void;
+  onSpeak: (value: SequenceItem) => void;
 }) => {
   const tokenBoxSize = isTablet ? 44 : 36;
 
@@ -241,38 +291,46 @@ const ScatteredNumberToken = ({
         dragBoundsRef={dragBoundsRef as React.RefObject<View | Animated.View>}
         collisionAlgorithm="center"
         onDragStart={() => {
-          isDraggingNumber.value = true;
+          isDraggingItem.value = true;
           onDragStateChange(true);
         }}
         onDragEnd={() => {
-          isDraggingNumber.value = false;
+          isDraggingItem.value = false;
           onDragStateChange(false);
         }}
       >
-        <View style={styles.plainNumberItem}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`Lettre ${value}`}
+          onPress={() => onSpeak(value)}
+          style={styles.plainSequenceItem}
+        >
           <ThemedText
-            style={[styles.numberGlyph, isTablet && styles.numberGlyphTablet]}
+            style={[
+              styles.sequenceGlyph,
+              isTablet && styles.sequenceGlyphTablet,
+            ]}
           >
-            {value}
+            {String(value)}
           </ThemedText>
-        </View>
+        </Pressable>
       </Draggable>
     </View>
   );
 };
 
-export default function CountingNotebookGameScreen() {
+export default function SequenceNotebookGameScreen() {
   const { nextStage, setGameScore } = useAyla();
   const { speak } = useSpeech();
   const metrics = useNotebookMetrics();
   const { isTablet } = metrics;
 
-  const [dragPool, setDragPool] = useState<number[]>(() =>
-    Array.from({ length: TOTAL_NUMBERS }, (_, i) => MIN_NUMBER + i)
-  );
-  const [placedNumbers, setPlacedNumbers] = useState<number[]>([]);
+  const [dragPool, setDragPool] = useState<SequenceItem[]>(() => [
+    ...SEQUENCE_ITEMS,
+  ]);
+  const [placedItems, setPlacedItems] = useState<SequenceItem[]>([]);
   const [dragResetVersions, setDragResetVersions] = useState<
-    Record<number, number>
+    Record<string, number>
   >({});
   const [mistakeCount, setMistakeCount] = useState<number>(0);
   const [time, setTime] = useState<number>(0);
@@ -280,14 +338,24 @@ export default function CountingNotebookGameScreen() {
   const [hasFinished, setHasFinished] = useState<boolean>(false);
   const [dragZoneSize, setDragZoneSize] = useState({ width: 0, height: 0 });
 
-  const isDraggingNumber = useSharedValue(false);
+  const isDraggingItem = useSharedValue(false);
   const dragBoundsRef = useAnimatedRef<View>();
 
-  const gameTitle = useMemo(() => "Compte et glisse le bon nombre", []);
-  const currentExpectedNumber = MIN_NUMBER + placedNumbers.length;
+  const gameTitle = useMemo(
+    () =>
+      GAME_MODE === "letters"
+        ? "Écoute et glisse la bonne lettre"
+        : "Compte et glisse le bon nombre",
+    []
+  );
+
+  const currentExpectedIndex = placedItems.length;
+  const currentExpectedItem = SEQUENCE_ITEMS[currentExpectedIndex];
 
   useEffect(() => {
-    void speak(`${MIN_NUMBER}`, "fr-FR");
+    if (SEQUENCE_ITEMS.length > 0) {
+      void speak(formatSpeechText(SEQUENCE_ITEMS[0]), "fr-FR");
+    }
   }, [speak]);
 
   useEffect(() => {
@@ -310,81 +378,78 @@ export default function CountingNotebookGameScreen() {
       setGameScore((prev) => [
         ...prev,
         {
-          score: `${TOTAL_NUMBERS}/${TOTAL_NUMBERS} · erreurs: ${finalMistakes}`,
+          score: `${TOTAL_ITEMS}/${TOTAL_ITEMS} · erreurs: ${finalMistakes}`,
           name: gameTitle,
           duration: TimerConverter(Math.max(1, time)),
         },
       ]);
     },
-    [gameTitle, hasFinished, nextStage, setGameScore, speak, time]
+    [gameTitle, hasFinished, setGameScore, speak, time]
   );
 
-  const replayNumber = useCallback(() => {
-    if (!isPaused && currentExpectedNumber <= MAX_NUMBER) {
-      if (currentExpectedNumber === 8) {
-        void speak("huite", "fr-FR");
-      } else {
-        void speak(`${currentExpectedNumber}`, "fr-FR");
-      }
+  const replayCurrentItem = useCallback(() => {
+    if (!isPaused && currentExpectedItem !== undefined) {
+      void speak(formatSpeechText(currentExpectedItem), "fr-FR");
     }
-  }, [currentExpectedNumber, isPaused, speak]);
-
-
-  const handleValidate = useCallback(() => {
-    if (placedNumbers.length >= TOTAL_NUMBERS) {
-      finishGame(mistakeCount);
-    } else {
-      replayNumber();
-    }
-  }, [finishGame, mistakeCount, placedNumbers.length, replayNumber]);
+  }, [currentExpectedItem, isPaused, speak]);
 
   const handleDrop = useCallback(
-    (draggedValue: number, targetSlot: number) => {
-      isDraggingNumber.value = false;
+    (draggedValue: SequenceItem, targetSlotIndex: number) => {
+      isDraggingItem.value = false;
 
-      if (isPaused || hasFinished || currentExpectedNumber > MAX_NUMBER) return;
+      if (
+        isPaused ||
+        hasFinished ||
+        currentExpectedItem === undefined ||
+        targetSlotIndex < 0 ||
+        targetSlotIndex >= SEQUENCE_ITEMS.length
+      ) {
+        return;
+      }
 
+      const expectedAtSlot = SEQUENCE_ITEMS[targetSlotIndex];
       const isCorrect =
-        draggedValue === currentExpectedNumber &&
-        targetSlot === currentExpectedNumber;
+        draggedValue === currentExpectedItem &&
+        expectedAtSlot === currentExpectedItem &&
+        targetSlotIndex === currentExpectedIndex;
 
       if (isCorrect) {
         void speak("Bravo", "fr-FR");
 
-        const updatedPlaced = [...placedNumbers, draggedValue];
-        setPlacedNumbers(updatedPlaced);
+        const updatedPlaced = [...placedItems, draggedValue];
+        setPlacedItems(updatedPlaced);
         setDragPool((prev) => prev.filter((val) => val !== draggedValue));
 
-        if (updatedPlaced.length >= TOTAL_NUMBERS) {
+        if (updatedPlaced.length >= TOTAL_ITEMS) {
           finishGame(mistakeCount);
           return;
         }
 
-        const nextNumber = currentExpectedNumber + 1;
-        setTimeout(() => {
-          if (nextNumber === 8) {
-            void speak("huite", "fr-FR");
-          } else {
-            void speak(`${nextNumber}`, "fr-FR");
-          }
-        }, 800);
+        const nextItem = SEQUENCE_ITEMS[updatedPlaced.length];
+        if (nextItem !== undefined) {
+          setTimeout(() => {
+            void speak(formatSpeechText(nextItem), "fr-FR");
+          }, 800);
+        }
       } else {
         void speak("Faux", "fr-FR");
         setMistakeCount((prev) => prev + 1);
+        const key = String(draggedValue);
         setDragResetVersions((prev) => ({
           ...prev,
-          [draggedValue]: (prev[draggedValue] ?? 0) + 1,
+          [key]: (prev[key] ?? 0) + 1,
         }));
       }
     },
     [
-      currentExpectedNumber,
+      currentExpectedIndex,
+      currentExpectedItem,
       finishGame,
       hasFinished,
-      isDraggingNumber,
+      isDraggingItem,
       isPaused,
       mistakeCount,
-      placedNumbers,
+      placedItems,
       speak,
     ]
   );
@@ -396,6 +461,7 @@ export default function CountingNotebookGameScreen() {
           trophiesCount={5}
           coinsCount={4}
           settingsRoute="/games/ayla/settings/SettingsScreen"
+          scoringRoute="/games/ayla/EndScreen"
           currentProfile={{
             name: "Ayla",
             avatarSvgName: "PrincessProfileAvatarSvg",
@@ -407,7 +473,7 @@ export default function CountingNotebookGameScreen() {
             startScreenRoute: "/games/yachane/StartScreen",
           }}
           progressBar={{
-            isActive: placedNumbers.length > 0,
+            isActive: placedItems.length > 0,
           }}
         />
 
@@ -418,7 +484,7 @@ export default function CountingNotebookGameScreen() {
               collapsable={false}
               style={styles.dragBounds}
             >
-              {/* Upper Drag Zone with constant-positioned numbers */}
+              {/* Upper Drag Zone with constant-positioned items */}
               <View
                 pointerEvents={isPaused ? "none" : "auto"}
                 style={styles.dragZone}
@@ -427,20 +493,26 @@ export default function CountingNotebookGameScreen() {
                   setDragZoneSize({ width, height });
                 }}
               >
-                {dragPool.map((value) => (
-                  <ScatteredNumberToken
-                    key={`drag-num-${value}-${dragResetVersions[value] ?? 0}`}
-                    value={value}
-                    position={
-                      DRAG_ZONE_POSITIONS[value] ?? { x: 0.5, y: 0.5 }
-                    }
-                    zoneSize={dragZoneSize}
-                    isTablet={isTablet}
-                    isDraggingNumber={isDraggingNumber}
-                    dragBoundsRef={dragBoundsRef}
-                    onDragStateChange={() => { }}
-                  />
-                ))}
+                {dragPool.map((value) => {
+                  const key = String(value);
+                  return (
+                    <ScatteredSequenceToken
+                      key={`drag-item-${key}-${dragResetVersions[key] ?? 0}`}
+                      value={value}
+                      position={
+                        DRAG_ZONE_POSITIONS[key] ?? { x: 0.5, y: 0.5 }
+                      }
+                      zoneSize={dragZoneSize}
+                      isTablet={isTablet}
+                      isDraggingItem={isDraggingItem}
+                      dragBoundsRef={dragBoundsRef}
+                      onDragStateChange={() => {}}
+                      onSpeak={(letter) => {
+                        void speak(formatSpeechText(letter), "fr-FR");
+                      }}
+                    />
+                  );
+                })}
               </View>
 
               {/* Lower Notebook Drop Zone */}
@@ -450,38 +522,45 @@ export default function CountingNotebookGameScreen() {
               >
                 <RuledNotebookSheet
                   metrics={metrics}
-                  placedNumbers={placedNumbers}
-                  currentExpectedNumber={currentExpectedNumber}
+                  placedItems={placedItems}
+                  currentExpectedIndex={currentExpectedIndex}
                   onDrop={handleDrop}
-                  onSpeakCurrentNumber={replayNumber}
+                  onSpeakCurrentItem={replayCurrentItem}
                 />
               </View>
             </View>
           </View>
         </DropProvider>
-        { hasFinished && (
+
+        {hasFinished && (
           <TouchableOpacity
             style={{
-              flexDirection: 'row',
-              alignItems: 'center',
-              justifyContent: 'center',
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "center",
               gap: 8,
-              backgroundColor: '#16A34A',
+              backgroundColor: "#16A34A",
               paddingVertical: 13,
               paddingHorizontal: 20,
               borderRadius: 24,
             }}
-            onPress={() => nextStage()}
+            onPress={() => 
+              router.push("/games/ayla/alphabetic/game4")
+            //  nextStage()
+            }
           >
-            <Text style={{
-              color: '#FFFFFF',
-              fontSize: 15,
-              fontWeight: '700'
-            }}>Continuer</Text>
+            <Text
+              style={{
+                color: "#FFFFFF",
+                fontSize: 15,
+                fontWeight: "700",
+              }}
+            >
+              Continuer
+            </Text>
             <IconArrowNarrowRight size={21} color="#FFFFFF" />
           </TouchableOpacity>
-        )
-        }
+        )}
       </ThemedSafeAreaView>
     </GestureHandlerRootView>
   );
@@ -495,22 +574,6 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingHorizontal: 16,
     paddingTop: 8,
-  },
-  controlsRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    paddingHorizontal: 24,
-    paddingVertical: 12,
-  },
-  pauseSwitchPill: {
-    width: 78,
-    height: 32,
-    borderRadius: 16,
-    backgroundColor: "#28C76F",
-    paddingHorizontal: 4,
-    justifyContent: "center",
-    alignItems: "flex-end",
   },
   gameBody: {
     flex: 1,
@@ -533,19 +596,19 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
-  plainNumberItem: {
+  plainSequenceItem: {
     paddingHorizontal: 6,
     paddingVertical: 2,
     justifyContent: "center",
     alignItems: "center",
   },
-  numberGlyph: {
+  sequenceGlyph: {
     fontSize: 28,
     fontWeight: "800",
     lineHeight: 34,
     textAlign: "center",
   },
-  numberGlyphTablet: {
+  sequenceGlyphTablet: {
     fontSize: 32,
     lineHeight: 38,
   },
@@ -577,21 +640,21 @@ const styles = StyleSheet.create({
     alignContent: "flex-start",
     zIndex: 3,
   },
-  numberDropSlotWrapper: {
+  sequenceDropSlotWrapper: {
     width: "33.333%",
     justifyContent: "center",
     alignItems: "center",
   },
-  numberDropSlot: {
+  sequenceDropSlot: {
     width: "86%",
     justifyContent: "center",
     alignItems: "center",
     borderRadius: 6,
   },
-  numberDropSlotActive: {
+  sequenceDropSlotActive: {
     backgroundColor: "rgba(59, 130, 246, 0.06)",
   },
-  numberDropSlotHover: {
+  sequenceDropSlotHover: {
     backgroundColor: "rgba(59, 130, 246, 0.16)",
     borderColor: "#3B82F6",
     borderWidth: 1,

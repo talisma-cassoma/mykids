@@ -5,6 +5,7 @@ import { GameHeader } from "@/components/Header";
 import { useGame } from "@/context/YachaneContext";
 import { Colors } from "@/constants/Colors";
 import { TimerConverter, useSpeech } from "@/utils/lessons";
+import { router } from "expo-router";
 
 type Question = {
     id: string;
@@ -18,6 +19,7 @@ type QuestionSource = "original" | "mistake";
 const ROUND_TIME_MS = 5000;
 const TOTAL_QUESTIONS_GOAL = 20;
 const MULTIPLICATION_LIMIT = 12;
+const INITIAL_HEALTH_POINTS = 2;
 
 const allQuestions: Question[] = Array.from(
     { length: (MULTIPLICATION_LIMIT + 1) ** 2 },
@@ -42,8 +44,13 @@ function shuffle<T>(items: T[]): T[] {
     return copy;
 }
 
-function createInitialPool(): Question[] {
-    return shuffle(allQuestions).slice(0, TOTAL_QUESTIONS_GOAL);
+function createInitialPool(excludedQuestionIds: ReadonlySet<string> = new Set()): Question[] {
+    const availableQuestions = allQuestions.filter((question) => !excludedQuestionIds.has(question.id));
+    const questionsToShuffle = availableQuestions.length >= TOTAL_QUESTIONS_GOAL
+        ? availableQuestions
+        : allQuestions;
+
+    return shuffle(questionsToShuffle).slice(0, TOTAL_QUESTIONS_GOAL);
 }
 
 function createOptions(correctAnswer: number) {
@@ -78,6 +85,7 @@ export default function MultiplicationGameScreen() {
     const [correctPool, setCorrectPool] = useState<Question[]>([]);
 
     const [wrongAnswersCount, setWrongAnswersCount] = useState(0);
+    const [healthPoints, setHealthPoints] = useState(INITIAL_HEALTH_POINTS);
     const [currentQuestion, setCurrentQuestion] = useState<Question | null>(null);
     const [currentSource, setCurrentSource] = useState<QuestionSource | null>(null);
     const [options, setOptions] = useState<number[]>([]);
@@ -91,7 +99,7 @@ export default function MultiplicationGameScreen() {
     const [revealAnswer, setRevealAnswer] = useState(false);
 
     const startTimeRef = useRef<number | null>(null);
-    const gameTitle = useMemo(() => "Rapid-fire multiplication trainer", []);
+    const gameTitle = useMemo(() => "multiplication", []);
 
     // A fonte da verdade para o Score é o tamanho da correctPool
     const score = correctPool.length;
@@ -113,7 +121,8 @@ export default function MultiplicationGameScreen() {
                 duration: TimerConverter(Math.max(1, Math.round(finalCorrectCount * 4))),
             },
         ]);
-        nextStage();
+        //nextStage();
+        router.replace("/games/yachane/readingGame");
     }, [gameTitle, hasFinished, nextStage, setGameScore]);
 
     // Seleção com base nas 3 Pools
@@ -214,7 +223,23 @@ export default function MultiplicationGameScreen() {
         } else {
             setStatusText(value === null ? "Time's up!" : "Oups!");
             setWrongAnswersCount((prev) => prev + 1);
+            setHealthPoints((prev) => prev - 1);
             await speak(value === null ? "Oupsi" : "Faux", "fr-FR");
+
+            if (healthPoints <= 1) {
+                const questionsFromRound = new Set(
+                    [...originalPool, ...mistakePool, ...correctPool, currentQuestion].map((question) => question.id)
+                );
+
+                setOriginalPool(createInitialPool(questionsFromRound));
+                setMistakePool([]);
+                setCorrectPool([]);
+                setHealthPoints(INITIAL_HEALTH_POINTS);
+                setCurrentQuestion(null);
+                setCurrentSource(null);
+                setOptions([]);
+                return;
+            }
 
             // Se veio da original, remove da original e adiciona na mistakePool
             if (currentSource === "original") {
@@ -229,7 +254,7 @@ export default function MultiplicationGameScreen() {
         setTimeout(() => {
             selectNextQuestion();
         }, 800);
-    }, [currentQuestion, answerLocked, hasFinished, currentSource, correctPool.length, wrongAnswersCount, speak, finishGame, selectNextQuestion]);
+    }, [currentQuestion, answerLocked, hasFinished, currentSource, originalPool, mistakePool, correctPool, healthPoints, wrongAnswersCount, speak, finishGame, selectNextQuestion]);
 
     const handleAnswer = (value: number) => {
         if (!currentQuestion) return;
@@ -267,10 +292,16 @@ export default function MultiplicationGameScreen() {
                         current: score,
                         total: TOTAL_QUESTIONS_GOAL,
                     }}
+                    HealthPoints={{
+                        isActive: true,
+                        current: healthPoints,
+                        total: INITIAL_HEALTH_POINTS,
+                    }}
 
                     trophiesCount={12}
-                    coinsCount={45}
-                    settingsRoute="/games/yachane/settings/SettingsScreen"
+                    //coinsCount={45}
+                    settingsRoute="/games/ayla/settings/SettingsScreen"
+          scoringRoute="/games/yachane/EndScreen"
                     currentProfile={{
                         name: "Dino",
                         avatarSvgName: "DinoProfileAvatarSvg",
@@ -305,9 +336,15 @@ export default function MultiplicationGameScreen() {
                     current: score,
                     total: TOTAL_QUESTIONS_GOAL,
                 }}
+                HealthPoints={{
+                    isActive: true,
+                    current: healthPoints,
+                    total: INITIAL_HEALTH_POINTS,
+                }}
                 trophiesCount={12}
-                coinsCount={45}
-                settingsRoute="/games/yachane/settings/SettingsScreen"
+                //coinsCount={45}
+                settingsRoute="/games/ayla/settings/SettingsScreen"
+          scoringRoute="/games/yachane/EndScreen"
                 currentProfile={{
                     name: "Dino",
                     avatarSvgName: "DinoProfileAvatarSvg",

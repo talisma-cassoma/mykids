@@ -125,7 +125,7 @@ export default function SelectProfile() {
                             {/* Avatar 2 */}
                             <TouchableOpacity
                                 style={{ alignItems: "center", justifyContent: "center" }}
-                                onPress={() => router.replace("/games/yachane/StartScreen")}
+                                onPress={() => router.replace("/games/yachane/home")}
                             >
                                 <View style={[styles.profileWrapper, { borderWidth: wrapperBorderWidth }]}>
                                     <SvgAsset

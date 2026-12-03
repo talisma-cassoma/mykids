@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   View,
   StyleSheet,
@@ -7,29 +7,47 @@ import {
   ScrollView,
   Dimensions,
 } from "react-native";
+import { router } from "expo-router";
 import YoutubePlayer, { YoutubeIframeRef } from "react-native-youtube-iframe";
 import { IconArrowRight } from "@tabler/icons-react-native";
 import { ThemedSafeAreaView } from "@/components/ThemedSafeAreaView";
 import { GameHeader } from "@/components/Header";
-import { useYachane } from "@/context/YachaneContext";
+import { useAyla } from "@/context/AylaContext";
 import { TimerConverter } from "@/utils/lessons";
 
+//https://youtu.be/mydYJMq3PV0
 const { width } = Dimensions.get("window");
 
 const isTablet = width >= 768;
 const PLAYER_WIDTH = isTablet ? 600 : width - 40;
 const PLAYER_HEIGHT = (PLAYER_WIDTH * 9) / 16;
 
-const YOUTUBE_VIDEO_ID = "uDqjIdI4bF4";
+const YOUTUBE_VIDEO_ID = "mydYJMq3PV0";
+const START_SECONDS = 0; // 00:00
+const END_SECONDS = 131; // 02:11
 
 export default function LearnTheNumbers() {
-  const { nextStage, setGameScore } = useYachane();
+  const { nextStage, setGameScore } = useAyla();
 
   const playerRef = useRef<YoutubeIframeRef>(null);
   const [playing, setPlaying] = useState(false);
   const [hasFinished, setHasFinished] = useState(false);
 
-  const gameTitle = useMemo(() => `Appendre animation`, []);
+  const gameTitle = useMemo(() => `chante avec titounis`, []);
+
+  useEffect(() => {
+    if (!playing) return;
+
+    const interval = setInterval(async () => {
+      const currentTime = await playerRef.current?.getCurrentTime();
+      if (typeof currentTime === "number" && currentTime >= END_SECONDS) {
+        setPlaying(false);
+        playerRef.current?.seekTo(START_SECONDS, true);
+      }
+    }, 500);
+
+    return () => clearInterval(interval);
+  }, [playing]);
 
   const finishGame = useCallback(
     (finalScore: number) => {
@@ -44,7 +62,9 @@ export default function LearnTheNumbers() {
           duration: TimerConverter(Math.max(1, Math.round(finalScore * 4))),
         },
       ]);
-      nextStage();
+      //
+      router.push("/games/ayla/alphabetic/game2");
+      //nextStage();
     },
     [gameTitle, hasFinished, nextStage, setGameScore]
   );
@@ -54,21 +74,23 @@ export default function LearnTheNumbers() {
   };
 
   const commonHeader = (
-   <GameHeader
-                       trophiesCount={12}
-                       coinsCount={45}
-                       settingsRoute="/games/yachane/settings/SettingsScreen"
-                       currentProfile={{
-                           name: "Dino",
-                           avatarSvgName: "DinoProfileAvatarSvg",
-                           startScreenRoute: "/games/yachane/StartScreen",
-                       }}
-                       otherProfile={{
-                           name: "Ayla",
-                           avatarSvgName: "PrincessProfileAvatarSvg",
-                           startScreenRoute: "/games/ayla/StartScreen",
-                       }}
-                   />
+    <GameHeader
+      gameDescription={gameTitle}
+      trophiesCount={12}
+      //coinsCount={45}
+      settingsRoute="/games/ayla/settings/SettingsScreen"
+      scoringRoute="/games/ayla/EndScreen"
+      currentProfile={{
+        name: "Ayla",
+        avatarSvgName: "PrincessProfileAvatarSvg",
+        startScreenRoute: "/games/ayla/StartScreen",
+      }}
+      otherProfile={{
+        name: "Dino",
+        avatarSvgName: "DinoProfileAvatarSvg",
+        startScreenRoute: "/games/yachane/StartScreen",
+      }}
+    />
   );
 
   return (
@@ -92,8 +114,25 @@ export default function LearnTheNumbers() {
               width={PLAYER_WIDTH}
               play={playing}
               videoId={YOUTUBE_VIDEO_ID}
+              initialPlayerParams={{
+                start: START_SECONDS,
+                end: END_SECONDS,
+              }}
+              onChangeState={(state: string) => {
+                if (state === "playing") {
+                  setPlaying(true);
+                } else if (state === "paused" || state === "ended") {
+                  setPlaying(false);
+                }
+              }}
               webViewProps={{
-                onShouldStartLoadWithRequest: ({ isTopFrame, url }: { isTopFrame?: boolean; url: string }) =>
+                onShouldStartLoadWithRequest: ({
+                  isTopFrame,
+                  url,
+                }: {
+                  isTopFrame?: boolean;
+                  url: string;
+                }) =>
                   !isTopFrame ||
                   url === "about:blank" ||
                   url.startsWith(

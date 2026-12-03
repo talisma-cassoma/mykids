@@ -12,10 +12,13 @@
       "bundleIdentifier": "com.talismadev.mykids",
       "usesAppleSignIn": true,
       "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSMicrophoneUsageDescription": "Le microphone est utilisé pour les exercices de lecture à voix haute.",
+        "NSSpeechRecognitionUsageDescription": "La reconnaissance vocale vérifie les phrases lues à voix haute."
       }
     },
     "android": {
+      "permissions": ["RECORD_AUDIO"],
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/icon.png",
         "backgroundColor": "#ffffff"
@@ -65,6 +68,13 @@
         "expo-camera",
         {
           "cameraPermission": "Dê permissão para o aplicativo acessar a câmera para tirar fotos dos produtos."
+        }
+      ],
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Allow $(PRODUCT_NAME) to use the microphone.",
+          "speechRecognitionPermission": "Allow $(PRODUCT_NAME) to use speech recognition."
         }
       ]
     ],

@@ -224,8 +224,9 @@ export default function CountingGameScreen() {
                 <GameHeader
                     gameDescription={gameTitle}
                     trophiesCount={12}
-                    coinsCount={45}
+                    //coinsCount={45}
                     settingsRoute="/games/ayla/settings/SettingsScreen"
+          scoringRoute="/games/ayla/EndScreen"
                     currentProfile={{
                         name: "Ayla",
                         avatarSvgName: "PrincessProfileAvatarSvg",
@@ -247,8 +248,9 @@ export default function CountingGameScreen() {
             <GameHeader
                 gameDescription={gameTitle}
                 trophiesCount={12}
-                coinsCount={45}
+                //coinsCount={45}
                 settingsRoute="/games/ayla/settings/SettingsScreen"
+          scoringRoute="/games/ayla/EndScreen"
                 currentProfile={{
                     name: "Ayla",
                     avatarSvgName: "PrincessProfileAvatarSvg",

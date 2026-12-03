@@ -37,9 +37,9 @@ import {
 import { ThemedSafeAreaView } from '@/components/ThemedSafeAreaView';
 import { GameHeader } from '@/components/Header';
 import { useAyla } from '@/context/AylaContext';
-import tracingData from '@/assets/tracingfiles/numbers.json';
+import tracingData from '@/assets/tracingfiles/alphabetic.json';
 import { TimerConverter, useSpeech } from '@/utils/lessons';
-
+import { router } from 'expo-router';
 // ---------------------------------------------------------
 // CONFIGURATION
 // ---------------------------------------------------------
@@ -1128,7 +1128,8 @@ export default function NumberWritingApp({
       resetDrawing();
       setCurrentIndex(previous => previous + 1);
     } else {
-      nextStage();
+      router.replace('/games/ayla/numbers/game1')
+      //nextStage();
     }
   };
 
@@ -1146,8 +1147,9 @@ export default function NumberWritingApp({
           onToggle: handleTogglePause,
         }}
         trophiesCount={12}
-        coinsCount={45}
+        //coinsCount={45}
         settingsRoute="/games/ayla/settings/SettingsScreen"
+          scoringRoute="/games/ayla/EndScreen"
         currentProfile={{
           name: 'Ayla',
           avatarSvgName: 'PrincessProfileAvatarSvg',

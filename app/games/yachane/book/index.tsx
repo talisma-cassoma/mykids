@@ -238,12 +238,13 @@ export default function BookLessonScreen() {
             <GameHeader
                 gameDescription="Les leçons du livre"
                 trophiesCount={12}
-                coinsCount={45}
-                settingsRoute="/games/yachane/settings/SettingsScreen"
+                //coinsCount={45}
+                settingsRoute="/games/ayla/settings/SettingsScreen"
+          scoringRoute="/games/yachane/EndScreen"
                 currentProfile={{
                     name: "Dino",
                     avatarSvgName: "DinoProfileAvatarSvg",
-                    startScreenRoute: "/games/yachane/StartScreen",
+                    startScreenRoute: "/games/yachane/home",
                 }}
                 otherProfile={{
                     name: "Ayla",

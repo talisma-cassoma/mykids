@@ -36,6 +36,7 @@ import { ThemedSafeAreaView } from '@/components/ThemedSafeAreaView';
 import { GameHeader } from '@/components/Header';
 import { useAyla } from '@/context/AylaContext';
 import tracingData from '@/assets/tracingfiles/numbers.json';
+//import tracingData from '@/assets/tracingfiles/alphabetic.json';
 import { TimerConverter, useSpeech } from "@/utils/lessons";
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
@@ -1002,8 +1003,9 @@ export default function WaypointTracingApp({
                     onToggle: handleTogglePause,
                 }}
                 trophiesCount={12}
-                coinsCount={45}
+                //coinsCount={45}
                 settingsRoute="/games/ayla/settings/SettingsScreen"
+          scoringRoute="/games/ayla/EndScreen"
                 currentProfile={{
                     name: 'Ayla',
                     avatarSvgName: 'PrincessProfileAvatarSvg',

@@ -11,8 +11,9 @@ import YoutubePlayer, { YoutubeIframeRef } from "react-native-youtube-iframe";
 import { IconArrowRight } from "@tabler/icons-react-native";
 import { ThemedSafeAreaView } from "@/components/ThemedSafeAreaView";
 import { GameHeader } from "@/components/Header";
-import { useAyla } from "@/context/AylaContext";
+import { useYachane } from "@/context/YachaneContext";
 import { TimerConverter } from "@/utils/lessons";
+import { router } from "expo-router";
 
 const { width } = Dimensions.get("window");
 
@@ -20,16 +21,16 @@ const isTablet = width >= 768;
 const PLAYER_WIDTH = isTablet ? 600 : width - 40;
 const PLAYER_HEIGHT = (PLAYER_WIDTH * 9) / 16;
 
-const YOUTUBE_VIDEO_ID = "fRageyEvFVA";
+const YOUTUBE_VIDEO_ID = "uDqjIdI4bF4";
 
 export default function LearnTheNumbers() {
-  const { nextStage, setGameScore } = useAyla();
+  const { nextStage, setGameScore } = useYachane();
 
   const playerRef = useRef<YoutubeIframeRef>(null);
   const [playing, setPlaying] = useState(false);
   const [hasFinished, setHasFinished] = useState(false);
 
-  const gameTitle = useMemo(() => `chante avec titounis`, []);
+  const gameTitle = useMemo(() => `Appendre animation`, []);
 
   const finishGame = useCallback(
     (finalScore: number) => {
@@ -44,7 +45,8 @@ export default function LearnTheNumbers() {
           duration: TimerConverter(Math.max(1, Math.round(finalScore * 4))),
         },
       ]);
-      nextStage();
+      //nextStage();
+      router.push("/games/yachane/game7");
     },
     [gameTitle, hasFinished, nextStage, setGameScore]
   );
@@ -54,22 +56,22 @@ export default function LearnTheNumbers() {
   };
 
   const commonHeader = (
-    <GameHeader
-      gameDescription={gameTitle}
-      trophiesCount={12}
-      coinsCount={45}
-      settingsRoute="/games/ayla/settings/SettingsScreen"
-      currentProfile={{
-        name: "Ayla",
-        avatarSvgName: "PrincessProfileAvatarSvg",
-        startScreenRoute: "/games/ayla/StartScreen",
-      }}
-      otherProfile={{
-        name: "Dino",
-        avatarSvgName: "DinoProfileAvatarSvg",
-        startScreenRoute: "/games/yachane/StartScreen",
-      }}
-    />
+   <GameHeader
+                       trophiesCount={12}
+                       //coinsCount={45}
+                       settingsRoute="/games/ayla/settings/SettingsScreen"
+          scoringRoute="/games/yachane/EndScreen"
+                       currentProfile={{
+                           name: "Dino",
+                           avatarSvgName: "DinoProfileAvatarSvg",
+                           startScreenRoute: "/games/yachane/StartScreen",
+                       }}
+                       otherProfile={{
+                           name: "Ayla",
+                           avatarSvgName: "PrincessProfileAvatarSvg",
+                           startScreenRoute: "/games/ayla/StartScreen",
+                       }}
+                   />
   );
 
   return (

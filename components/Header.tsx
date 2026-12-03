@@ -1,5 +1,16 @@
-import React, { useMemo, useState } from "react";
-import { View, Text, StyleSheet, TouchableOpacity, Alert, Modal, TextInput } from "react-native";
+import React, { useEffect, useRef, useState } from "react";
+import {
+    View,
+    Text,
+    StyleSheet,
+    TouchableOpacity,
+    Alert,
+    Modal,
+    TextInput,
+    Animated,
+    StyleProp,
+    ViewStyle,
+} from "react-native";
 import { ThemedView } from "./ThemedView";
 import { ThemedText } from "./ThemedText";
 import { IconSettings, IconCircleCheck } from "@tabler/icons-react-native";
@@ -12,14 +23,18 @@ import { Redirect, router, usePathname } from "expo-router";
 import { ThemeToggleButton } from "@/components/ThemeToggleButton";
 import { useGameControls } from "@/context/GameControlsContext";
 import { Colors } from "@/constants/Colors";
-import { SvgAsset } from "@/components/SvgAssets"; // Ajuste o caminho se necessário
-import { useSpeech } from "@/utils/lessons"; // Ajuste o caminho se necessário
+import { SvgAsset } from "@/components/SvgAssets";
+import { useSpeech } from "@/utils/lessons";
 import { Button } from "@/components/Button";
-
 
 export interface ProfileConfig {
     name: string;
-    avatarSvgName: "DinoPrincessSvg" | "DinoProfileAvatarSvg" | "PrincessProfileAvatarSvg" | "CoinSvg" | "TrophySvg"
+    avatarSvgName:
+        | "DinoPrincessSvg"
+        | "DinoProfileAvatarSvg"
+        | "PrincessProfileAvatarSvg"
+        | "CoinSvg"
+        | "TrophySvg";
     startScreenRoute: string;
 }
 
@@ -32,12 +47,13 @@ export interface GameHeaderProps {
     currentProfile: ProfileConfig;
     otherProfile: ProfileConfig;
     settingsRoute: string;
-   
+    scoringRoute?: string;
+
     playAndPauseButton?: {
         isActive: boolean;
         resumeStatus?: "playing" | "paused";
         onToggle?: () => void;
-    }
+    };
     timer?: {
         isActive: boolean;
         mode?: "increasing" | "decreasing";
@@ -51,10 +67,57 @@ export interface GameHeaderProps {
     validate?: {
         isActive: boolean;
         onValidate?: (isValid: boolean) => void;
-    }; 
+    };
     progressBar?: {
         isActive: boolean;
-    } 
+    };
+    HealthPoints?: {
+        isActive: boolean;
+        current?: number;
+        total?: number;
+    };
+}
+
+interface PopBounceProps {
+    triggerKey: string | number | boolean | undefined;
+    children: React.ReactNode;
+    style?: StyleProp<ViewStyle>;
+    initialScale?: number;
+    bounciness?: number;
+    speed?: number;
+}
+
+function PopBounce({
+    triggerKey,
+    children,
+    style,
+    initialScale = 0.35,
+    bounciness = 12,
+    speed = 18,
+}: PopBounceProps) {
+    const scale = useRef(new Animated.Value(1)).current;
+    const isFirstRender = useRef(true);
+
+    useEffect(() => {
+        if (isFirstRender.current) {
+            isFirstRender.current = false;
+            return;
+        }
+
+        scale.setValue(initialScale);
+        Animated.spring(scale, {
+            toValue: 1,
+            bounciness,
+            speed,
+            useNativeDriver: true,
+        }).start();
+    }, [triggerKey, initialScale, bounciness, speed, scale]);
+
+    return (
+        <Animated.View style={[style, { transform: [{ scale }] }]}>
+            {children}
+        </Animated.View>
+    );
 }
 
 const buildValidationChallenge = () => {
@@ -70,41 +133,41 @@ const buildValidationChallenge = () => {
 export function GameHeader({
     gameDescription,
     trophiesCount = 5,
-    coinsCount = 4,
+    coinsCount = 0,
     avatarSize = 50,
     wrapperBorderWidth = 4,
     currentProfile,
     otherProfile,
     settingsRoute,
+    scoringRoute,
     timer,
     score,
     playAndPauseButton,
     validate,
     progressBar,
+    HealthPoints,
 }: GameHeaderProps) {
-    const { mode } = useGameControls()
-     const { speak } = useSpeech();
-     const [validationVisible, setValidationVisible] = useState(false);
-     const [validationInput, setValidationInput] = useState("");
-     const [validationChallenge, setValidationChallenge] = useState(() => buildValidationChallenge());
+    const { mode } = useGameControls();
+    const { speak } = useSpeech();
+    const [validationVisible, setValidationVisible] = useState(false);
+    const [validationInput, setValidationInput] = useState("");
+    const [validationChallenge, setValidationChallenge] = useState(() =>
+        buildValidationChallenge()
+    );
 
-     const handleProfilePress = async(route: string) => {
+    const handleProfilePress = async (route: string) => {
         const warning = "vous voulez vraiment sortir?";
         await speak(warning, "fr-FR");
-        
-        Alert.alert(
-            "Confirmation",
-            warning,
-            [
-                { text: "Non", style: "cancel" },
-                {
-                    text: "Oui",
-                    onPress:  () => {
-                        router.replace(route as any);
-                    },
+
+        Alert.alert("Confirmation", warning, [
+            { text: "Non", style: "cancel" },
+            {
+                text: "Oui",
+                onPress: () => {
+                    router.replace(route as any);
                 },
-            ]
-        );
+            },
+        ]);
     };
 
     const openValidationModal = () => {
@@ -115,12 +178,16 @@ export function GameHeader({
 
     const submitValidation = () => {
         const parsedValue = Number(validationInput.replace(",", "."));
-        const isValid = Number.isFinite(parsedValue) && Math.abs(parsedValue - validationChallenge.answer) < 0.0001;
+        const isValid =
+            Number.isFinite(parsedValue) &&
+            Math.abs(parsedValue - validationChallenge.answer) < 0.0001;
 
         validate?.onValidate?.(isValid);
         setValidationVisible(false);
         setValidationInput("");
     };
+
+    const currentCoins = score?.current ?? coinsCount;
 
     return (
         <View style={s.container}>
@@ -130,35 +197,49 @@ export function GameHeader({
                     style={{ alignItems: "center", justifyContent: "center" }}
                     onPress={() => handleProfilePress(currentProfile.startScreenRoute)}
                 >
-                    <View style={[s.profileWrapper, { borderWidth: wrapperBorderWidth }]}>
-                        <SvgAsset
-                            name={currentProfile.avatarSvgName}
-                            width={avatarSize}
-                            height={avatarSize}
-                            style={{ aspectRatio: 1 / 1 }}
-                        />
-                    </View>
+                    <PopBounce triggerKey={currentProfile.avatarSvgName} initialScale={0.2}>
+                        <View style={[s.profileWrapper, { borderWidth: wrapperBorderWidth }]}>
+                            <SvgAsset
+                                name={currentProfile.avatarSvgName}
+                                width={avatarSize}
+                                height={avatarSize}
+                                style={{ aspectRatio: 1 / 1 }}
+                            />
+                        </View>
+                    </PopBounce>
                 </TouchableOpacity>
 
                 {/* Central Stats & Controls */}
                 <View style={s.statsAndControlsContainer}>
                     {/* Trophies */}
-                    <View style={s.statItem}>
+                    <PopBounce triggerKey={trophiesCount} style={s.statItem}>
                         <SvgAsset name="TrophySvg" width={32.19} height={25.5} />
                         <ThemedText style={s.statText}>{trophiesCount}</ThemedText>
-                    </View>
+                    </PopBounce>
 
                     {/* Coins */}
-                    <View style={s.statItem}>
-                        <SvgAsset name="CoinSvg" width={32} height={32} />
-                        <ThemedText style={s.statText}>{coinsCount}</ThemedText>
-                    </View>
+                    <TouchableOpacity
+                        onPress={() => router.replace(scoringRoute as any)}
+                        style={s.statItem}
+                    >
+                        <PopBounce triggerKey={currentCoins} style={s.statItem}>
+                            <SvgAsset name="CoinSvg" width={32} height={32} />
+                            <ThemedText style={s.statText}>{currentCoins}</ThemedText>
+                        </PopBounce>
+                    </TouchableOpacity>
+
+                    {/* Health Points */}
+                    {HealthPoints?.isActive && (
+                        <PopBounce triggerKey={HealthPoints.current} style={s.statItem}>
+                            <SvgAsset name="HeartSvg" width={32} height={32} />
+                            <ThemedText style={s.statText}>{HealthPoints.current}</ThemedText>
+                        </PopBounce>
+                    )}
 
                     {/* Settings Button */}
                     <TouchableOpacity onPress={() => router.replace(settingsRoute as any)}>
-                          <IconSettings size={30} color={Colors[mode].icon} />
-                            </TouchableOpacity>
-                    
+                        <IconSettings size={30} color={Colors[mode].icon} />
+                    </TouchableOpacity>
 
                     {/* Theme Toggle */}
                     <ThemeToggleButton />
@@ -169,43 +250,52 @@ export function GameHeader({
                     style={{ alignItems: "center", justifyContent: "center" }}
                     onPress={() => handleProfilePress(otherProfile.startScreenRoute)}
                 >
-                    <View style={{ filter: [{ grayscale: 1 }] }}>
-                        <SvgAsset
-                            name={otherProfile.avatarSvgName}
-                            width={avatarSize}
-                            height={avatarSize}
-                            style={{ aspectRatio: 1 / 1 }}
-                        />
-                    </View>
+                    <PopBounce triggerKey={otherProfile.avatarSvgName} initialScale={0.2}>
+                        <View style={{ filter: [{ grayscale: 1 }] }}>
+                            <SvgAsset
+                                name={otherProfile.avatarSvgName}
+                                width={avatarSize}
+                                height={avatarSize}
+                                style={{ aspectRatio: 1 / 1 }}
+                            />
+                        </View>
+                    </PopBounce>
                 </TouchableOpacity>
             </ThemedView>
 
-            <View style={{ flexDirection: "row-reverse", width: "100%", justifyContent: "space-between", marginBottom:20, paddingHorizontal: "10%", paddingVertical: 12, alignItems: "center", gap: 20 }}>
-                 
-                 {progressBar && <ProgressBar />}
+            <View
+                style={{
+                    flexDirection: "row-reverse",
+                    width: "100%",
+                    justifyContent: "space-between",
+                    marginBottom: 20,
+                    paddingHorizontal: "10%",
+                    paddingVertical: 12,
+                    alignItems: "center",
+                    gap: 20,
+                }}
+            >
+                {progressBar && <ProgressBar />}
 
-                {(playAndPauseButton?.isActive
-                    && playAndPauseButton.resumeStatus !== undefined
-                    && playAndPauseButton.onToggle !== undefined) && (
-                        <PlayAndPauseToggleButton
-                            resumeStatus={playAndPauseButton.resumeStatus}
-                            onToggle={playAndPauseButton.onToggle}
-                        />
+                {playAndPauseButton?.isActive &&
+                    playAndPauseButton.resumeStatus !== undefined &&
+                    playAndPauseButton.onToggle !== undefined && (
+                        <PopBounce triggerKey={playAndPauseButton.resumeStatus}>
+                            <PlayAndPauseToggleButton
+                                resumeStatus={playAndPauseButton.resumeStatus}
+                                onToggle={playAndPauseButton.onToggle}
+                            />
+                        </PopBounce>
                     )}
-                
-                {(timer?.isActive && timer?.time !== undefined, timer?.mode !== undefined) && (
+
+                {timer?.isActive && timer?.time !== undefined && timer?.mode !== undefined && (
                     <Timer
                         isActive={timer.isActive}
                         time={timer.time}
                         mode={timer.mode}
-                    />)
-                }
-
-
-                {(score?.isActive && score.current !== undefined && score.total !== undefined) && (
-                    <Score score={score.current} total={score.total} />
+                    />
                 )}
-                
+
                 {validate?.isActive && (
                     <Button
                         style={{
@@ -222,9 +312,8 @@ export function GameHeader({
                         <Button.Title>Valider</Button.Title>
                     </Button>
                 )}
-                
-
             </View>
+
             <Modal
                 visible={validationVisible}
                 transparent
@@ -234,7 +323,9 @@ export function GameHeader({
                 <View style={s.modalOverlay}>
                     <View style={s.modalCard}>
                         <ThemedText style={s.modalTitle}>Validation</ThemedText>
-                        <ThemedText style={s.modalPrompt}>{validationChallenge.prompt} ?</ThemedText>
+                        <ThemedText style={s.modalPrompt}>
+                            {validationChallenge.prompt} ?
+                        </ThemedText>
 
                         <TextInput
                             value={validationInput}
@@ -263,9 +354,12 @@ export function GameHeader({
                     </View>
                 </View>
             </Modal>
+
             {/* Optional Game Description */}
             {gameDescription && (
-                <ThemedText style={s.title}>{gameDescription}</ThemedText>
+                <PopBounce triggerKey={gameDescription} initialScale={0.6} bounciness={10}>
+                    <ThemedText style={s.title}>{gameDescription}</ThemedText>
+                </PopBounce>
             )}
         </View>
     );
@@ -379,30 +473,5 @@ const s = StyleSheet.create({
     primaryButtonText: {
         color: "#FFFFFF",
         fontWeight: "600",
-    },
-});
-
-const styles = StyleSheet.create({
-    header: {
-        flexDirection: "column",
-        width: "100%",
-        height: 138,
-        justifyContent: "space-between"
-    },
-    title: {
-        fontSize: 18,
-        fontWeight: "bold",
-        marginBottom: 20,
-        textAlign: "center",
-    },
-    underline: {
-        textDecorationLine: "underline",
-        fontStyle: "italic",
-    },
-    row: {
-        flexDirection: "row",
-        justifyContent: "space-between",
-        width: "100%",
-        gap: 20,
     },
 });

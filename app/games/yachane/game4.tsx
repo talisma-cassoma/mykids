@@ -218,8 +218,9 @@ export default function MatchingWordsGameScreen() {
           total: totalWords,
         }}
         trophiesCount={12}
-          coinsCount={45}
-          settingsRoute="/games/yachane/settings/SettingsScreen"
+          //coinsCount={45}
+          settingsRoute="/games/ayla/settings/SettingsScreen"
+          scoringRoute="/games/yachane/EndScreen"
           currentProfile={{  
             name: "Dino",
             avatarSvgName: "DinoProfileAvatarSvg",

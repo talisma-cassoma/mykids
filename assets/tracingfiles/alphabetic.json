@@ -1,0 +1,984 @@
+{
+  "A": {
+    "title": "Tracer la lettre A",
+    "strokes": [
+      {
+        "id": 0,
+        "waypoints": [
+          { "id": 1, "x": 130, "y": 320 },
+          { "id": 2, "x": 200, "y": 80 }
+        ],
+        "segments": [
+          { "type": "line", "from": 1, "to": 2 }
+        ]
+      },
+      {
+        "id": 1,
+        "waypoints": [
+          { "id": 1, "x": 200, "y": 80 },
+          { "id": 2, "x": 270, "y": 320 }
+        ],
+        "segments": [
+          { "type": "line", "from": 1, "to": 2 }
+        ]
+      },
+      {
+        "id": 2,
+        "waypoints": [
+          { "id": 1, "x": 156, "y": 230 },
+          { "id": 2, "x": 244, "y": 230 }
+        ],
+        "segments": [
+          { "type": "line", "from": 1, "to": 2 }
+        ]
+      }
+    ]
+  },
+  "B": {
+    "title": "Tracer la lettre B",
+    "strokes": [
+      {
+        "id": 0,
+        "waypoints": [
+          { "id": 1, "x": 140, "y": 80 },
+          { "id": 2, "x": 140, "y": 320 }
+        ],
+        "segments": [
+          { "type": "line", "from": 1, "to": 2 }
+        ]
+      },
+      {
+        "id": 1,
+        "waypoints": [
+          { "id": 1, "x": 140, "y": 80 },
+          { "id": 2, "x": 210, "y": 80 },
+          { "id": 3, "x": 255, "y": 135 },
+          { "id": 4, "x": 210, "y": 195 },
+          { "id": 5, "x": 140, "y": 195 }
+        ],
+        "segments": [
+          { "type": "line", "from": 1, "to": 2 },
+          {
+            "type": "cubic",
+            "from": 2,
+            "control1": { "x": 235, "y": 80 },
+            "control2": { "x": 255, "y": 105 },
+            "to": 3
+          },
+          {
+            "type": "cubic",
+            "from": 3,
+            "control1": { "x": 255, "y": 165 },
+            "control2": { "x": 235, "y": 195 },
+            "to": 4
+          },
+          { "type": "line", "from": 4, "to": 5 }
+        ]
+      },
+      {
+        "id": 2,
+        "waypoints": [
+          { "id": 1, "x": 140, "y": 195 },
+          { "id": 2, "x": 215, "y": 195 },
+          { "id": 3, "x": 265, "y": 258 },
+          { "id": 4, "x": 215, "y": 320 },
+          { "id": 5, "x": 140, "y": 320 }
+        ],
+        "segments": [
+          { "type": "line", "from": 1, "to": 2 },
+          {
+            "type": "cubic",
+            "from": 2,
+            "control1": { "x": 243, "y": 195 },
+            "control2": { "x": 265, "y": 223 },
+            "to": 3
+          },
+          {
+            "type": "cubic",
+            "from": 3,
+            "control1": { "x": 265, "y": 292 },
+            "control2": { "x": 243, "y": 320 },
+            "to": 4
+          },
+          { "type": "line", "from": 4, "to": 5 }
+        ]
+      }
+    ]
+  },
+  "C": {
+    "title": "Tracer la lettre C",
+    "strokes": [
+      {
+        "id": 0,
+        "waypoints": [
+          { "id": 1, "x": 260, "y": 120 },
+          { "id": 2, "x": 200, "y": 80 },
+          { "id": 3, "x": 135, "y": 200 },
+          { "id": 4, "x": 200, "y": 320 },
+          { "id": 5, "x": 260, "y": 280 }
+        ],
+        "segments": [
+          {
+            "type": "cubic",
+            "from": 1,
+            "control1": { "x": 245, "y": 95 },
+            "control2": { "x": 225, "y": 80 },
+            "to": 2
+          },
+          {
+            "type": "cubic",
+            "from": 2,
+            "control1": { "x": 160, "y": 80 },
+            "control2": { "x": 135, "y": 134 },
+            "to": 3
+          },
+          {
+            "type": "cubic",
+            "from": 3,
+            "control1": { "x": 135, "y": 266 },
+            "control2": { "x": 160, "y": 320 },
+            "to": 4
+          },
+          {
+            "type": "cubic",
+            "from": 4,
+            "control1": { "x": 225, "y": 320 },
+            "control2": { "x": 245, "y": 305 },
+            "to": 5
+          }
+        ]
+      }
+    ]
+  },
+  "D": {
+    "title": "Tracer la lettre D",
+    "strokes": [
+      {
+        "id": 0,
+        "waypoints": [
+          { "id": 1, "x": 140, "y": 80 },
+          { "id": 2, "x": 140, "y": 320 }
+        ],
+        "segments": [
+          { "type": "line", "from": 1, "to": 2 }
+        ]
+      },
+      {
+        "id": 1,
+        "waypoints": [
+          { "id": 1, "x": 140, "y": 80 },
+          { "id": 2, "x": 195, "y": 80 },
+          { "id": 3, "x": 265, "y": 200 },
+          { "id": 4, "x": 195, "y": 320 },
+          { "id": 5, "x": 140, "y": 320 }
+        ],
+        "segments": [
+          { "type": "line", "from": 1, "to": 2 },
+          {
+            "type": "cubic",
+            "from": 2,
+            "control1": { "x": 234, "y": 80 },
+            "control2": { "x": 265, "y": 134 },
+            "to": 3
+          },
+          {
+            "type": "cubic",
+            "from": 3,
+            "control1": { "x": 265, "y": 266 },
+            "control2": { "x": 234, "y": 320 },
+            "to": 4
+          },
+          { "type": "line", "from": 4, "to": 5 }
+        ]
+      }
+    ]
+  }
+//   "E": {
+//     "title": "Tracer la lettre E",
+//     "strokes": [
+//       {
+//         "id": 0,
+//         "waypoints": [
+//           { "id": 1, "x": 145, "y": 80 },
+//           { "id": 2, "x": 145, "y": 320 }
+//         ],
+//         "segments": [
+//           { "type": "line", "from": 1, "to": 2 }
+//         ]
+//       },
+//       {
+//         "id": 1,
+//         "waypoints": [
+//           { "id": 1, "x": 145, "y": 80 },
+//           { "id": 2, "x": 260, "y": 80 }
+//         ],
+//         "segments": [
+//           { "type": "line", "from": 1, "to": 2 }
+//         ]
+//       },
+//       {
+//         "id": 2,
+//         "waypoints": [
+//           { "id": 1, "x": 145, "y": 200 },
+//           { "id": 2, "x": 240, "y": 200 }
+//         ],
+//         "segments": [
+//           { "type": "line", "from": 1, "to": 2 }
+//         ]
+//       },
+//       {
+//         "id": 3,
+//         "waypoints": [
+//           { "id": 1, "x": 145, "y": 320 },
+//           { "id": 2, "x": 260, "y": 320 }
+//         ],
+//         "segments": [
+//           { "type": "line", "from": 1, "to": 2 }
+//         ]
+//       }
+//     ]
+//   },
+//   "F": {
+//     "title": "Tracer la lettre F",
+//     "strokes": [
+//       {
+//         "id": 0,
+//         "waypoints": [
+//           { "id": 1, "x": 145, "y": 80 },
+//           { "id": 2, "x": 145, "y": 320 }
+//         ],
+//         "segments": [
+//           { "type": "line", "from": 1, "to": 2 }
+//         ]
+//       },
+//       {
+//         "id": 1,
+//         "waypoints": [
+//           { "id": 1, "x": 145, "y": 80 },
+//           { "id": 2, "x": 260, "y": 80 }
+//         ],
+//         "segments": [
+//           { "type": "line", "from": 1, "to": 2 }
+//         ]
+//       },
+//       {
+//         "id": 2,
+//         "waypoints": [
+//           { "id": 1, "x": 145, "y": 200 },
+//           { "id": 2, "x": 240, "y": 200 }
+//         ],
+//         "segments": [
+//           { "type": "line", "from": 1, "to": 2 }
+//         ]
+//       }
+//     ]
+//   },
+//   "G": {
+//     "title": "Tracer la lettre G",
+//     "strokes": [
+//       {
+//         "id": 0,
+//         "waypoints": [
+//           { "id": 1, "x": 255, "y": 120 },
+//           { "id": 2, "x": 200, "y": 80 },
+//           { "id": 3, "x": 135, "y": 200 },
+//           { "id": 4, "x": 200, "y": 320 },
+//           { "id": 5, "x": 260, "y": 260 },
+//           { "id": 6, "x": 260, "y": 205 },
+//           { "id": 7, "x": 205, "y": 205 }
+//         ],
+//         "segments": [
+//           {
+//             "type": "cubic",
+//             "from": 1,
+//             "control1": { "x": 240, "y": 95 },
+//             "control2": { "x": 222, "y": 80 },
+//             "to": 2
+//           },
+//           {
+//             "type": "cubic",
+//             "from": 2,
+//             "control1": { "x": 160, "y": 80 },
+//             "control2": { "x": 135, "y": 134 },
+//             "to": 3
+//           },
+//           {
+//             "type": "cubic",
+//             "from": 3,
+//             "control1": { "x": 135, "y": 266 },
+//             "control2": { "x": 160, "y": 320 },
+//             "to": 4
+//           },
+//           {
+//             "type": "cubic",
+//             "from": 4,
+//             "control1": { "x": 235, "y": 320 },
+//             "control2": { "x": 260, "y": 295 },
+//             "to": 5
+//           },
+//           { "type": "line", "from": 5, "to": 6 },
+//           { "type": "line", "from": 6, "to": 7 }
+//         ]
+//       }
+//     ]
+//   },
+//   "H": {
+//     "title": "Tracer la lettre H",
+//     "strokes": [
+//       {
+//         "id": 0,
+//         "waypoints": [
+//           { "id": 1, "x": 140, "y": 80 },
+//           { "id": 2, "x": 140, "y": 320 }
+//         ],
+//         "segments": [
+//           { "type": "line", "from": 1, "to": 2 }
+//         ]
+//       },
+//       {
+//         "id": 1,
+//         "waypoints": [
+//           { "id": 1, "x": 260, "y": 80 },
+//           { "id": 2, "x": 260, "y": 320 }
+//         ],
+//         "segments": [
+//           { "type": "line", "from": 1, "to": 2 }
+//         ]
+//       },
+//       {
+//         "id": 2,
+//         "waypoints": [
+//           { "id": 1, "x": 140, "y": 200 },
+//           { "id": 2, "x": 260, "y": 200 }
+//         ],
+//         "segments": [
+//           { "type": "line", "from": 1, "to": 2 }
+//         ]
+//       }
+//     ]
+//   },
+//   "I": {
+//     "title": "Tracer la lettre I",
+//     "strokes": [
+//       {
+//         "id": 0,
+//         "waypoints": [
+//           { "id": 1, "x": 200, "y": 80 },
+//           { "id": 2, "x": 200, "y": 320 }
+//         ],
+//         "segments": [
+//           { "type": "line", "from": 1, "to": 2 }
+//         ]
+//       },
+//       {
+//         "id": 1,
+//         "waypoints": [
+//           { "id": 1, "x": 160, "y": 80 },
+//           { "id": 2, "x": 240, "y": 80 }
+//         ],
+//         "segments": [
+//           { "type": "line", "from": 1, "to": 2 }
+//         ]
+//       },
+//       {
+//         "id": 2,
+//         "waypoints": [
+//           { "id": 1, "x": 160, "y": 320 },
+//           { "id": 2, "x": 240, "y": 320 }
+//         ],
+//         "segments": [
+//           { "type": "line", "from": 1, "to": 2 }
+//         ]
+//       }
+//     ]
+//   },
+//   "J": {
+//     "title": "Tracer la lettre J",
+//     "strokes": [
+//       {
+//         "id": 0,
+//         "waypoints": [
+//           { "id": 1, "x": 235, "y": 80 },
+//           { "id": 2, "x": 235, "y": 265 },
+//           { "id": 3, "x": 185, "y": 320 },
+//           { "id": 4, "x": 140, "y": 270 }
+//         ],
+//         "segments": [
+//           { "type": "line", "from": 1, "to": 2 },
+//           {
+//             "type": "cubic",
+//             "from": 2,
+//             "control1": { "x": 235, "y": 298 },
+//             "control2": { "x": 213, "y": 320 },
+//             "to": 3
+//           },
+//           {
+//             "type": "cubic",
+//             "from": 3,
+//             "control1": { "x": 160, "y": 320 },
+//             "control2": { "x": 140, "y": 298 },
+//             "to": 4
+//           }
+//         ]
+//       },
+//       {
+//         "id": 1,
+//         "waypoints": [
+//           { "id": 1, "x": 180, "y": 80 },
+//           { "id": 2, "x": 270, "y": 80 }
+//         ],
+//         "segments": [
+//           { "type": "line", "from": 1, "to": 2 }
+//         ]
+//       }
+//     ]
+//   },
+//   "K": {
+//     "title": "Tracer la lettre K",
+//     "strokes": [
+//       {
+//         "id": 0,
+//         "waypoints": [
+//           { "id": 1, "x": 140, "y": 80 },
+//           { "id": 2, "x": 140, "y": 320 }
+//         ],
+//         "segments": [
+//           { "type": "line", "from": 1, "to": 2 }
+//         ]
+//       },
+//       {
+//         "id": 1,
+//         "waypoints": [
+//           { "id": 1, "x": 260, "y": 80 },
+//           { "id": 2, "x": 140, "y": 210 }
+//         ],
+//         "segments": [
+//           { "type": "line", "from": 1, "to": 2 }
+//         ]
+//       },
+//       {
+//         "id": 2,
+//         "waypoints": [
+//           { "id": 1, "x": 175, "y": 175 },
+//           { "id": 2, "x": 265, "y": 320 }
+//         ],
+//         "segments": [
+//           { "type": "line", "from": 1, "to": 2 }
+//         ]
+//       }
+//     ]
+//   },
+//   "L": {
+//     "title": "Tracer la lettre L",
+//     "strokes": [
+//       {
+//         "id": 0,
+//         "waypoints": [
+//           { "id": 1, "x": 145, "y": 80 },
+//           { "id": 2, "x": 145, "y": 320 },
+//           { "id": 3, "x": 260, "y": 320 }
+//         ],
+//         "segments": [
+//           { "type": "line", "from": 1, "to": 2 },
+//           { "type": "line", "from": 2, "to": 3 }
+//         ]
+//       }
+//     ]
+//   },
+//   "M": {
+//     "title": "Tracer la lettre M",
+//     "strokes": [
+//       {
+//         "id": 0,
+//         "waypoints": [
+//           { "id": 1, "x": 130, "y": 320 },
+//           { "id": 2, "x": 130, "y": 80 }
+//         ],
+//         "segments": [
+//           { "type": "line", "from": 1, "to": 2 }
+//         ]
+//       },
+//       {
+//         "id": 1,
+//         "waypoints": [
+//           { "id": 1, "x": 130, "y": 80 },
+//           { "id": 2, "x": 200, "y": 220 },
+//           { "id": 3, "x": 270, "y": 80 }
+//         ],
+//         "segments": [
+//           { "type": "line", "from": 1, "to": 2 },
+//           { "type": "line", "from": 2, "to": 3 }
+//         ]
+//       },
+//       {
+//         "id": 2,
+//         "waypoints": [
+//           { "id": 1, "x": 270, "y": 80 },
+//           { "id": 2, "x": 270, "y": 320 }
+//         ],
+//         "segments": [
+//           { "type": "line", "from": 1, "to": 2 }
+//         ]
+//       }
+//     ]
+//   },
+//   "N": {
+//     "title": "Tracer la lettre N",
+//     "strokes": [
+//       {
+//         "id": 0,
+//         "waypoints": [
+//           { "id": 1, "x": 140, "y": 320 },
+//           { "id": 2, "x": 140, "y": 80 }
+//         ],
+//         "segments": [
+//           { "type": "line", "from": 1, "to": 2 }
+//         ]
+//       },
+//       {
+//         "id": 1,
+//         "waypoints": [
+//           { "id": 1, "x": 140, "y": 80 },
+//           { "id": 2, "x": 260, "y": 320 }
+//         ],
+//         "segments": [
+//           { "type": "line", "from": 1, "to": 2 }
+//         ]
+//       },
+//       {
+//         "id": 2,
+//         "waypoints": [
+//           { "id": 1, "x": 260, "y": 320 },
+//           { "id": 2, "x": 260, "y": 80 }
+//         ],
+//         "segments": [
+//           { "type": "line", "from": 1, "to": 2 }
+//         ]
+//       }
+//     ]
+//   },
+//   "O": {
+//     "title": "Tracer la lettre O",
+//     "strokes": [
+//       {
+//         "id": 0,
+//         "waypoints": [
+//           { "id": 1, "x": 200, "y": 80 },
+//           { "id": 2, "x": 130, "y": 200 },
+//           { "id": 3, "x": 200, "y": 320 },
+//           { "id": 4, "x": 270, "y": 200 },
+//           { "id": 5, "x": 200, "y": 80 }
+//         ],
+//         "segments": [
+//           {
+//             "type": "cubic",
+//             "from": 1,
+//             "control1": { "x": 161, "y": 80 },
+//             "control2": { "x": 130, "y": 134 },
+//             "to": 2
+//           },
+//           {
+//             "type": "cubic",
+//             "from": 2,
+//             "control1": { "x": 130, "y": 266 },
+//             "control2": { "x": 161, "y": 320 },
+//             "to": 3
+//           },
+//           {
+//             "type": "cubic",
+//             "from": 3,
+//             "control1": { "x": 239, "y": 320 },
+//             "control2": { "x": 270, "y": 266 },
+//             "to": 4
+//           },
+//           {
+//             "type": "cubic",
+//             "from": 4,
+//             "control1": { "x": 270, "y": 134 },
+//             "control2": { "x": 239, "y": 80 },
+//             "to": 5
+//           }
+//         ]
+//       }
+//     ]
+//   },
+//   "P": {
+//     "title": "Tracer la lettre P",
+//     "strokes": [
+//       {
+//         "id": 0,
+//         "waypoints": [
+//           { "id": 1, "x": 140, "y": 80 },
+//           { "id": 2, "x": 140, "y": 320 }
+//         ],
+//         "segments": [
+//           { "type": "line", "from": 1, "to": 2 }
+//         ]
+//       },
+//       {
+//         "id": 1,
+//         "waypoints": [
+//           { "id": 1, "x": 140, "y": 80 },
+//           { "id": 2, "x": 210, "y": 80 },
+//           { "id": 3, "x": 260, "y": 140 },
+//           { "id": 4, "x": 210, "y": 200 },
+//           { "id": 5, "x": 140, "y": 200 }
+//         ],
+//         "segments": [
+//           { "type": "line", "from": 1, "to": 2 },
+//           {
+//             "type": "cubic",
+//             "from": 2,
+//             "control1": { "x": 238, "y": 80 },
+//             "control2": { "x": 260, "y": 107 },
+//             "to": 3
+//           },
+//           {
+//             "type": "cubic",
+//             "from": 3,
+//             "control1": { "x": 260, "y": 173 },
+//             "control2": { "x": 238, "y": 200 },
+//             "to": 4
+//           },
+//           { "type": "line", "from": 4, "to": 5 }
+//         ]
+//       }
+//     ]
+//   },
+//   "Q": {
+//     "title": "Tracer la lettre Q",
+//     "strokes": [
+//       {
+//         "id": 0,
+//         "waypoints": [
+//           { "id": 1, "x": 200, "y": 80 },
+//           { "id": 2, "x": 130, "y": 195 },
+//           { "id": 3, "x": 200, "y": 310 },
+//           { "id": 4, "x": 270, "y": 195 },
+//           { "id": 5, "x": 200, "y": 80 }
+//         ],
+//         "segments": [
+//           {
+//             "type": "cubic",
+//             "from": 1,
+//             "control1": { "x": 161, "y": 80 },
+//             "control2": { "x": 130, "y": 132 },
+//             "to": 2
+//           },
+//           {
+//             "type": "cubic",
+//             "from": 2,
+//             "control1": { "x": 130, "y": 258 },
+//             "control2": { "x": 161, "y": 310 },
+//             "to": 3
+//           },
+//           {
+//             "type": "cubic",
+//             "from": 3,
+//             "control1": { "x": 239, "y": 310 },
+//             "control2": { "x": 270, "y": 258 },
+//             "to": 4
+//           },
+//           {
+//             "type": "cubic",
+//             "from": 4,
+//             "control1": { "x": 270, "y": 132 },
+//             "control2": { "x": 239, "y": 80 },
+//             "to": 5
+//           }
+//         ]
+//       },
+//       {
+//         "id": 1,
+//         "waypoints": [
+//           { "id": 1, "x": 215, "y": 265 },
+//           { "id": 2, "x": 275, "y": 325 }
+//         ],
+//         "segments": [
+//           { "type": "line", "from": 1, "to": 2 }
+//         ]
+//       }
+//     ]
+//   },
+//   "R": {
+//     "title": "Tracer la lettre R",
+//     "strokes": [
+//       {
+//         "id": 0,
+//         "waypoints": [
+//           { "id": 1, "x": 140, "y": 80 },
+//           { "id": 2, "x": 140, "y": 320 }
+//         ],
+//         "segments": [
+//           { "type": "line", "from": 1, "to": 2 }
+//         ]
+//       },
+//       {
+//         "id": 1,
+//         "waypoints": [
+//           { "id": 1, "x": 140, "y": 80 },
+//           { "id": 2, "x": 210, "y": 80 },
+//           { "id": 3, "x": 260, "y": 140 },
+//           { "id": 4, "x": 210, "y": 200 },
+//           { "id": 5, "x": 140, "y": 200 }
+//         ],
+//         "segments": [
+//           { "type": "line", "from": 1, "to": 2 },
+//           {
+//             "type": "cubic",
+//             "from": 2,
+//             "control1": { "x": 238, "y": 80 },
+//             "control2": { "x": 260, "y": 107 },
+//             "to": 3
+//           },
+//           {
+//             "type": "cubic",
+//             "from": 3,
+//             "control1": { "x": 260, "y": 173 },
+//             "control2": { "x": 238, "y": 200 },
+//             "to": 4
+//           },
+//           { "type": "line", "from": 4, "to": 5 }
+//         ]
+//       },
+//       {
+//         "id": 2,
+//         "waypoints": [
+//           { "id": 1, "x": 200, "y": 200 },
+//           { "id": 2, "x": 265, "y": 320 }
+//         ],
+//         "segments": [
+//           { "type": "line", "from": 1, "to": 2 }
+//         ]
+//       }
+//     ]
+//   },
+//   "S": {
+//     "title": "Tracer la lettre S",
+//     "strokes": [
+//       {
+//         "id": 0,
+//         "waypoints": [
+//           { "id": 1, "x": 255, "y": 115 },
+//           { "id": 2, "x": 200, "y": 80 },
+//           { "id": 3, "x": 145, "y": 135 },
+//           { "id": 4, "x": 200, "y": 195 },
+//           { "id": 5, "x": 260, "y": 260 },
+//           { "id": 6, "x": 200, "y": 320 },
+//           { "id": 7, "x": 140, "y": 280 }
+//         ],
+//         "segments": [
+//           {
+//             "type": "cubic",
+//             "from": 1,
+//             "control1": { "x": 240, "y": 92 },
+//             "control2": { "x": 222, "y": 80 },
+//             "to": 2
+//           },
+//           {
+//             "type": "cubic",
+//             "from": 2,
+//             "control1": { "x": 165, "y": 80 },
+//             "control2": { "x": 145, "y": 105 },
+//             "to": 3
+//           },
+//           {
+//             "type": "cubic",
+//             "from": 3,
+//             "control1": { "x": 145, "y": 168 },
+//             "control2": { "x": 170, "y": 182 },
+//             "to": 4
+//           },
+//           {
+//             "type": "cubic",
+//             "from": 4,
+//             "control1": { "x": 235, "y": 210 },
+//             "control2": { "x": 260, "y": 228 },
+//             "to": 5
+//           },
+//           {
+//             "type": "cubic",
+//             "from": 5,
+//             "control1": { "x": 260, "y": 295 },
+//             "control2": { "x": 235, "y": 320 },
+//             "to": 6
+//           },
+//           {
+//             "type": "cubic",
+//             "from": 6,
+//             "control1": { "x": 172, "y": 320 },
+//             "control2": { "x": 152, "y": 304 },
+//             "to": 7
+//           }
+//         ]
+//       }
+//     ]
+//   },
+//   "T": {
+//     "title": "Tracer la lettre T",
+//     "strokes": [
+//       {
+//         "id": 0,
+//         "waypoints": [
+//           { "id": 1, "x": 130, "y": 80 },
+//           { "id": 2, "x": 270, "y": 80 }
+//         ],
+//         "segments": [
+//           { "type": "line", "from": 1, "to": 2 }
+//         ]
+//       },
+//       {
+//         "id": 1,
+//         "waypoints": [
+//           { "id": 1, "x": 200, "y": 80 },
+//           { "id": 2, "x": 200, "y": 320 }
+//         ],
+//         "segments": [
+//           { "type": "line", "from": 1, "to": 2 }
+//         ]
+//       }
+//     ]
+//   },
+//   "U": {
+//     "title": "Tracer la lettre U",
+//     "strokes": [
+//       {
+//         "id": 0,
+//         "waypoints": [
+//           { "id": 1, "x": 140, "y": 80 },
+//           { "id": 2, "x": 140, "y": 255 },
+//           { "id": 3, "x": 200, "y": 320 },
+//           { "id": 4, "x": 260, "y": 255 },
+//           { "id": 5, "x": 260, "y": 80 }
+//         ],
+//         "segments": [
+//           { "type": "line", "from": 1, "to": 2 },
+//           {
+//             "type": "cubic",
+//             "from": 2,
+//             "control1": { "x": 140, "y": 292 },
+//             "control2": { "x": 166, "y": 320 },
+//             "to": 3
+//           },
+//           {
+//             "type": "cubic",
+//             "from": 3,
+//             "control1": { "x": 234, "y": 320 },
+//             "control2": { "x": 260, "y": 292 },
+//             "to": 4
+//           },
+//           { "type": "line", "from": 4, "to": 5 }
+//         ]
+//       }
+//     ]
+//   },
+//   "V": {
+//     "title": "Tracer la lettre V",
+//     "strokes": [
+//       {
+//         "id": 0,
+//         "waypoints": [
+//           { "id": 1, "x": 130, "y": 80 },
+//           { "id": 2, "x": 200, "y": 320 },
+//           { "id": 3, "x": 270, "y": 80 }
+//         ],
+//         "segments": [
+//           { "type": "line", "from": 1, "to": 2 },
+//           { "type": "line", "from": 2, "to": 3 }
+//         ]
+//       }
+//     ]
+//   },
+//   "W": {
+//     "title": "Tracer la lettre W",
+//     "strokes": [
+//       {
+//         "id": 0,
+//         "waypoints": [
+//           { "id": 1, "x": 120, "y": 80 },
+//           { "id": 2, "x": 160, "y": 320 },
+//           { "id": 3, "x": 200, "y": 180 },
+//           { "id": 4, "x": 240, "y": 320 },
+//           { "id": 5, "x": 280, "y": 80 }
+//         ],
+//         "segments": [
+//           { "type": "line", "from": 1, "to": 2 },
+//           { "type": "line", "from": 2, "to": 3 },
+//           { "type": "line", "from": 3, "to": 4 },
+//           { "type": "line", "from": 4, "to": 5 }
+//         ]
+//       }
+//     ]
+//   },
+//   "X": {
+//     "title": "Tracer la lettre X",
+//     "strokes": [
+//       {
+//         "id": 0,
+//         "waypoints": [
+//           { "id": 1, "x": 135, "y": 80 },
+//           { "id": 2, "x": 265, "y": 320 }
+//         ],
+//         "segments": [
+//           { "type": "line", "from": 1, "to": 2 }
+//         ]
+//       },
+//       {
+//         "id": 1,
+//         "waypoints": [
+//           { "id": 1, "x": 265, "y": 80 },
+//           { "id": 2, "x": 135, "y": 320 }
+//         ],
+//         "segments": [
+//           { "type": "line", "from": 1, "to": 2 }
+//         ]
+//       }
+//     ]
+//   },
+//   "Y": {
+//     "title": "Tracer la lettre Y",
+//     "strokes": [
+//       {
+//         "id": 0,
+//         "waypoints": [
+//           { "id": 1, "x": 135, "y": 80 },
+//           { "id": 2, "x": 200, "y": 200 }
+//         ],
+//         "segments": [
+//           { "type": "line", "from": 1, "to": 2 }
+//         ]
+//       },
+//       {
+//         "id": 1,
+//         "waypoints": [
+//           { "id": 1, "x": 265, "y": 80 },
+//           { "id": 2, "x": 200, "y": 200 },
+//           { "id": 3, "x": 200, "y": 320 }
+//         ],
+//         "segments": [
+//           { "type": "line", "from": 1, "to": 2 },
+//           { "type": "line", "from": 2, "to": 3 }
+//         ]
+//       }
+//     ]
+//   },
+//   "Z": {
+//     "title": "Tracer la lettre Z",
+//     "strokes": [
+//       {
+//         "id": 0,
+//         "waypoints": [
+//           { "id": 1, "x": 135, "y": 80 },
+//           { "id": 2, "x": 265, "y": 80 },
+//           { "id": 3, "x": 135, "y": 320 },
+//           { "id": 4, "x": 265, "y": 320 }
+//         ],
+//         "segments": [
+//           { "type": "line", "from": 1, "to": 2 },
+//           { "type": "line", "from": 2, "to": 3 },
+//           { "type": "line", "from": 3, "to": 4 }
+//         ]
+//       }
+//     ]
+//   }
+}

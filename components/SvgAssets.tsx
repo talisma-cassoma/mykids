@@ -12,6 +12,8 @@ import pillarCylinderLgModule from "@/assets/svg/pillar/pillar-cylinder-lg.svg"
 import testSvgModule from "@/assets/svg/pillar/collectibles/test.svg"
 import dinoBoyOnABookModule from "@/assets/svg/dino-boy-on-a-book.svg"
 import dinoBoyArabicBookModule from "@/assets/svg/dino-boy-arabic-book.svg"
+import HeartSvgModule from "@/assets/svg/heart.svg"
+
 
 // Trata caso o SVG venha encapsulado em .default
 const DinoPrincessSvg = (DinoPrincessSvgModule as any).default || DinoPrincessSvgModule;
@@ -27,6 +29,7 @@ const PillarCylinderLgSvg = (pillarCylinderLgModule as any).default || pillarCyl
 const PillarCylinderSmSvg = (pillarCylinderSmModule as any).default || pillarCylinderSmModule
 const DinoBoyOnABookSvg = (dinoBoyOnABookModule as any).default || dinoBoyOnABookModule
 const DinoBoyArabicBookSvg = (dinoBoyArabicBookModule as any).default || dinoBoyArabicBookModule
+const HeartSvg = (HeartSvgModule as any).default || HeartSvgModule;
 
 
 export const Characters = {
@@ -42,6 +45,7 @@ export const Characters = {
     TestSvg,
     DinoBoyOnABookSvg,
     DinoBoyArabicBookSvg,
+    HeartSvg,
 };
 
 interface SvgAssetProps {

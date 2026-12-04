@@ -1,4 +1,10 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import {
   Pressable,
   StyleSheet,
@@ -241,6 +247,7 @@ const ScatteredSequenceToken = ({
   position,
   zoneSize,
   isTablet,
+  isHintColorVisible,
   isDraggingItem,
   dragBoundsRef,
   onDragStateChange,
@@ -250,6 +257,7 @@ const ScatteredSequenceToken = ({
   position: { x: number; y: number };
   zoneSize: { width: number; height: number };
   isTablet: boolean;
+  isHintColorVisible: boolean;
   isDraggingItem: SharedValue<boolean>;
   dragBoundsRef: React.RefObject<View | Animated.View | null>;
   onDragStateChange: (dragging: boolean) => void;
@@ -309,6 +317,7 @@ const ScatteredSequenceToken = ({
             style={[
               styles.sequenceGlyph,
               isTablet && styles.sequenceGlyphTablet,
+              isHintColorVisible && styles.hintSequenceGlyph,
             ]}
           >
             {String(value)}
@@ -334,10 +343,14 @@ export default function SequenceNotebookGameScreen() {
   >({});
   const [mistakeCount, setMistakeCount] = useState<number>(0);
   const [time, setTime] = useState<number>(0);
+  const [currentItemStartTime, setCurrentItemStartTime] = useState<number>(0);
+  const [hintTargetIndex, setHintTargetIndex] = useState<number | null>(null);
+  const [hintColorVisible, setHintColorVisible] = useState<boolean>(false);
   const [isPaused, setIsPaused] = useState<boolean>(false);
   const [hasFinished, setHasFinished] = useState<boolean>(false);
   const [dragZoneSize, setDragZoneSize] = useState({ width: 0, height: 0 });
 
+  const hintTriggeredIndex = useRef<number | null>(null);
   const isDraggingItem = useSharedValue(false);
   const dragBoundsRef = useAnimatedRef<View>();
 
@@ -367,6 +380,50 @@ export default function SequenceNotebookGameScreen() {
 
     return () => clearInterval(interval);
   }, [hasFinished, isPaused]);
+
+  useEffect(() => {
+    if (
+      isPaused ||
+      hasFinished ||
+      currentExpectedItem === undefined ||
+      time - currentItemStartTime < 10 ||
+      hintTriggeredIndex.current === currentExpectedIndex
+    ) {
+      return;
+    }
+
+    hintTriggeredIndex.current = currentExpectedIndex;
+    setHintTargetIndex(currentExpectedIndex);
+  }, [
+    currentExpectedIndex,
+    currentExpectedItem,
+    currentItemStartTime,
+    hasFinished,
+    isPaused,
+    time,
+  ]);
+
+  useEffect(() => {
+    if (hintTargetIndex === null || hasFinished) return;
+
+    let isVisible = true;
+    setHintColorVisible(isVisible);
+
+    const blinkInterval = setInterval(() => {
+      isVisible = !isVisible;
+      setHintColorVisible(isVisible);
+    }, 500);
+    const hintTimeout = setTimeout(() => {
+      clearInterval(blinkInterval);
+      setHintColorVisible(false);
+      setHintTargetIndex(null);
+    }, 3000);
+
+    return () => {
+      clearInterval(blinkInterval);
+      clearTimeout(hintTimeout);
+    };
+  }, [hasFinished, hintTargetIndex]);
 
   const finishGame = useCallback(
     (finalMistakes: number) => {
@@ -419,6 +476,7 @@ export default function SequenceNotebookGameScreen() {
         const updatedPlaced = [...placedItems, draggedValue];
         setPlacedItems(updatedPlaced);
         setDragPool((prev) => prev.filter((val) => val !== draggedValue));
+        setCurrentItemStartTime(time);
 
         if (updatedPlaced.length >= TOTAL_ITEMS) {
           finishGame(mistakeCount);
@@ -451,6 +509,7 @@ export default function SequenceNotebookGameScreen() {
       mistakeCount,
       placedItems,
       speak,
+      time,
     ]
   );
 
@@ -501,6 +560,11 @@ export default function SequenceNotebookGameScreen() {
                       }
                       zoneSize={dragZoneSize}
                       isTablet={isTablet}
+                      isHintColorVisible={
+                        value === currentExpectedItem &&
+                        hintTargetIndex === currentExpectedIndex &&
+                        hintColorVisible
+                      }
                       isDraggingItem={isDraggingItem}
                       dragBoundsRef={dragBoundsRef}
                       onDragStateChange={() => {}}
@@ -608,6 +672,9 @@ const styles = StyleSheet.create({
   sequenceGlyphTablet: {
     fontSize: 32,
     lineHeight: 38,
+  },
+  hintSequenceGlyph: {
+    color: "#16A34A",
   },
   notebookStage: {
     flex: 1,

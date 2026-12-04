@@ -72,23 +72,23 @@ interface Waypoint extends Point {
 
 type Segment =
     | {
-          type: 'line';
-          from: number;
-          to: number;
-      }
+        type: 'line';
+        from: number;
+        to: number;
+    }
     | {
-          type: 'quadratic';
-          from: number;
-          to: number;
-          control: Point;
-      }
+        type: 'quadratic';
+        from: number;
+        to: number;
+        control: Point;
+    }
     | {
-          type: 'cubic';
-          from: number;
-          to: number;
-          control1: Point;
-          control2: Point;
-      };
+        type: 'cubic';
+        from: number;
+        to: number;
+        control1: Point;
+        control2: Point;
+    };
 
 interface Stroke {
     id: number;
@@ -168,8 +168,8 @@ function sampleStrokeTrajectory(
             // Esta verificação evita trajetórias de referência com saltos.
             throw new Error(
                 `Disconnected segments in stroke ${stroke.id}: ` +
-                    `segment starts at waypoint ${segment.from}, ` +
-                    'which does not match the previous segment endpoint.'
+                `segment starts at waypoint ${segment.from}, ` +
+                'which does not match the previous segment endpoint.'
             );
         }
 
@@ -575,7 +575,7 @@ export default function WaypointTracingApp({
     numberKey: numberKeyProp,
 }: WaypointTracingAppProps) {
     const { nextStage, setGameScore } = useAyla();
-      const { speak } = useSpeech();
+    const { speak } = useSpeech();
 
     const { numberKey: routeNumberKey } = useLocalSearchParams<{
         numberKey?: string;
@@ -765,7 +765,7 @@ export default function WaypointTracingApp({
 
         if (!result.accepted) {
             setFeedback(getValidationFeedback(result.reason));
-            speak(getValidationFeedback(result.reason),"fr-FR")
+            speak(getValidationFeedback(result.reason), "fr-FR")
 
             // Apaga apenas a tentativa atual.
             // Os strokes anteriormente aprovados permanecem visíveis.
@@ -969,10 +969,10 @@ export default function WaypointTracingApp({
     const guidanceEndIndex =
         currentReferenceTrajectory.length > 0
             ? Math.min(
-                  guidanceIndex +
-                      (isDrawing ? GUIDANCE_LEAD_SAMPLES : 0),
-                  currentReferenceTrajectory.length - 1
-              )
+                guidanceIndex +
+                (isDrawing ? GUIDANCE_LEAD_SAMPLES : 0),
+                currentReferenceTrajectory.length - 1
+            )
             : 0;
     const currentGuidancePoint =
         currentReferenceTrajectory[guidanceEndIndex] ??
@@ -999,15 +999,15 @@ export default function WaypointTracingApp({
         <ThemedSafeAreaView style={{ flex: 1 }}>
             <GameHeader
                 gameDescription={gameTitle}
-                playAndPauseButton={{
-                    isActive: true,
-                    resumeStatus: isPaused ? 'paused' : 'playing',
-                    onToggle: handleTogglePause,
-                }}
+                // playAndPauseButton={{
+                //     isActive: true,
+                //     resumeStatus: isPaused ? 'paused' : 'playing',
+                //     onToggle: handleTogglePause,
+                // }}
                 trophiesCount={0}
                 //coinsCount={45}
                 settingsRoute="/games/ayla/settings/SettingsScreen"
-          scoringRoute="/games/ayla/EndScreen"
+                scoringRoute="/games/ayla/EndScreen"
                 currentProfile={{
                     name: 'Ayla',
                     avatarSvgName: 'PrincessProfileAvatarSvg',
@@ -1196,20 +1196,20 @@ export default function WaypointTracingApp({
                         </TouchableOpacity>
                     )}
 
-                    <View style={{flexDirection:"column", gap:12}}>
-                    {/* <TouchableOpacity
+                    <View style={{ flexDirection: "column", gap: 12 }}>
+                        {/* <TouchableOpacity
                         style={styles.resetButton}
                         // onPress={desactivateReferenceTrajectoryValidation}
                     >
                         <IconTransform size={22} color="#555555" />
                     </TouchableOpacity> */}
 
-                    <TouchableOpacity
-                        style={styles.resetButton}
-                        onPress={handleReset}
-                    >
-                        <IconRotateClockwise size={22} color="#555555" />
-                    </TouchableOpacity>
+                        <TouchableOpacity
+                            style={styles.resetButton}
+                            onPress={handleReset}
+                        >
+                            <IconRotateClockwise size={22} color="#555555" />
+                        </TouchableOpacity>
                     </View>
                 </View>
             </ScrollView>

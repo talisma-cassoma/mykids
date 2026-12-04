@@ -364,7 +364,7 @@ export default function MultiplicationGameScreen() {
                     </Text>
                     <Text style={[styles.statusText, { color: Colors[mode].text }]}>{statusText}</Text>
                     <Text style={[styles.mistakeText, { color: Colors[mode].text }]}>
-                        Erreurs: {wrongAnswersCount}
+                        Erreurs: :) {/*wrongAnswersCount */}
                     </Text>
                 </View>
 

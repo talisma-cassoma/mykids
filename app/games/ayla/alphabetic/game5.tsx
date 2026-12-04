@@ -1141,11 +1141,11 @@ export default function NumberWritingApp({
     <ThemedSafeAreaView style={{ flex: 1 }}>
       <GameHeader
         gameDescription="Écoute et écris le chiffre"
-        playAndPauseButton={{
-          isActive: true,
-          resumeStatus: isPaused ? 'paused' : 'playing',
-          onToggle: handleTogglePause,
-        }}
+        // playAndPauseButton={{
+        //   isActive: true,
+        //   resumeStatus: isPaused ? 'paused' : 'playing',
+        //   onToggle: handleTogglePause,
+        // }}
         trophiesCount={0}
         //coinsCount={45}
         settingsRoute="/games/ayla/settings/SettingsScreen"
@@ -1160,15 +1160,15 @@ export default function NumberWritingApp({
           avatarSvgName: 'DinoProfileAvatarSvg',
           startScreenRoute: '/games/yachane/StartScreen',
         }}
-        validate={{
-          isActive: true,
-          onValidate: isValid => {
-            if (!isValid) {
-              return;
-            }
-            handleAdvance();
-          },
-        }}
+        // validate={{
+        //   isActive: true,
+        //   onValidate: isValid => {
+        //     if (!isValid) {
+        //       return;
+        //     }
+        //     handleAdvance();
+        //   },
+        // }}
       />
 
       <View

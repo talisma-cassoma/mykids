@@ -752,7 +752,7 @@ export default function NumberWritingApp({
   const numberKey = NUMBER_KEYS[currentIndex] ?? NUMBER_KEYS[0];
   const numberConfig = tracingData[numberKey] as NumberConfig;
   const gameTitle = numberConfig.title;
-  const currentNumber = String(Number(numberKey));
+  const currentNumber = String((numberKey));
 
   useEffect(() => {
     speak(currentNumber, 'fr-FR');

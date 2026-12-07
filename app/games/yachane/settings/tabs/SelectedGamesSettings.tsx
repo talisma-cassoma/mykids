@@ -16,7 +16,7 @@ import { Colors } from "@/constants/Colors";
 import { Checkbox } from "@/components/Checkbox";
 
 
-export function SelectedGamesSettings() {
+export default function SelectedGamesSettings() {
 ;
   const { selectedGames, setSelectedGames } = useGame();
 

@@ -122,7 +122,7 @@ export default function MultiplicationGameScreen() {
             },
         ]);
         //nextStage();
-        router.replace("/games/yachane/readingGame");
+        router.replace("/games/yachane/readingGame/voicerecog");
     }, [gameTitle, hasFinished, nextStage, setGameScore]);
 
     // Seleção com base nas 3 Pools

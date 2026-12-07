@@ -12,6 +12,7 @@ import { Colors } from "@/constants/Colors";
 import { useGame } from "@/context/YachaneContext";
 import { ThemeToggleButton } from "@/components/ThemeToggleButton";
 import {ThemedSafeAreaView} from "@/components/ThemedSafeAreaView"
+
 export default function SettingsScreen() {
   const [activeTab, setActiveTab] = useState(SETTINGS_TABS[0].id);
   const { mode } = useGame();

@@ -5,7 +5,7 @@ import { supabase } from "@/services/supabase";
 
 const BUCKET = 'book';
 
-export function BookPagesUpload() {
+export default function BookPagesUpload() {
   const [facing, setFacing] = useState<'back' | 'front'>('back');
   const [permission, requestPermission] = useCameraPermissions();
   const [uploading, setUploading] = useState(false);

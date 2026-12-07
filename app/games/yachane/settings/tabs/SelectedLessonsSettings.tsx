@@ -15,7 +15,7 @@ import { Colors } from "@/constants/Colors";
 import { Checkbox } from "@/components/Checkbox";
 
 
-export function SelectedLessonsSettings() {
+export default function SelectedLessonsSettings() {
   const {
     gameVocabulary,
     gameText,

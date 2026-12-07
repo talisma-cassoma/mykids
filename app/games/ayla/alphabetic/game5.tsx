@@ -752,11 +752,11 @@ export default function NumberWritingApp({
   const numberKey = NUMBER_KEYS[currentIndex] ?? NUMBER_KEYS[0];
   const numberConfig = tracingData[numberKey] as NumberConfig;
   const gameTitle = numberConfig.title;
-  const currentNumber = String((numberKey));
+  const currentLetter = String((numberKey));
 
   useEffect(() => {
-    speak(currentNumber, 'fr-FR');
-  }, [currentNumber, speak]);
+    speak(currentLetter, 'fr-FR');
+  }, [currentLetter, speak]);
 
   // Validation reference trajectories (uncentered, unchanged)
   const referenceTrajectories = useMemo(
@@ -933,7 +933,7 @@ export default function NumberWritingApp({
       speak('En pause !', 'fr-FR');
     } else {
       setFeedback('');
-      speak(currentNumber, 'fr-FR');
+      speak(currentLetter, 'fr-FR');
     }
   };
 
@@ -1182,7 +1182,7 @@ export default function NumberWritingApp({
         <TouchableOpacity
           style={styles.volumeButton}
           activeOpacity={0.7}
-          onPress={async () => await speak(currentNumber, 'fr-FR')}
+          onPress={async () => await speak(currentLetter, 'fr-FR')}
         >
           <IconVolume size={36} color={Colors[mode].text} />
         </TouchableOpacity>

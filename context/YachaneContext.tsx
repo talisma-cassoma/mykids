@@ -73,6 +73,7 @@ export const stages: GameStage[] = [
   { name: "Memory Game", href: "/games/yachane/game5" },
   { name: "Complete with words", href: "/games/yachane/game6" },
   { name: "Rapid-fire multiplication trainer", href: "/games/yachane/game7" },
+  { name: "Read a text", href: "/games/yachane/readingGame/voicerecog" },
 ];
 
 const YachaneContext = createContext<YachaneContextType | null>(null);

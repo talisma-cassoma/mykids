@@ -1,9 +1,9 @@
 // registry.ts
-import { SelectedLessonsSettings } from "./tabs/SelectedLessonsSettings";
-import { LessonsSettings } from "./tabs/LessonsSettings";
-import { DatasetBackup } from "./tabs/DatasetBackup";
-import { SelectedGamesSettings } from "./tabs/SelectedGamesSettings";
-import {BookPagesUpload} from "./tabs/BookPagesUpload"
+import  SelectedLessonsSettings  from "./tabs/SelectedLessonsSettings";
+import  LessonsSettings from "./tabs/LessonsSettings";
+import  DatasetBackup  from "./tabs/DatasetBackup";
+import  SelectedGamesSettings  from "./tabs/SelectedGamesSettings";
+import BookPagesUpload from "./tabs/BookPagesUpload"
 
 export type SettingsTab = {
   id: string;

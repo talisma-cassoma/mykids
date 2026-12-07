@@ -13,7 +13,7 @@ import { useData } from "@/context/YachaneContext";
 import { ThemedText } from "@/components/ThemedText";
 import { ThemedView } from "@/components/ThemedView";
 
-export function DatasetBackup() {
+export default function DatasetBackup() {
 
   const {init}= useData();
 

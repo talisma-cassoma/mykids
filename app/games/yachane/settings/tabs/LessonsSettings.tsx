@@ -24,7 +24,7 @@ import { Colors } from "@/constants/Colors";
 import { useGame } from "@/context/YachaneContext";
 
 
-export function LessonsSettings() {
+export default function LessonsSettings() {
   const { mode } = useGame();
   const { gameVocabulary, gameText, deleteWordPair } = useData();
   const [selectedLessonId, setSelectedLessonId] = useState<string | null>(null);

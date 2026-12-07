@@ -28,11 +28,17 @@ interface AylaContextValue {
 }
 
 export const aylaStages: AylaGame[] = [
-  { name: "Chante avec titounis", href: "/games/ayla/game1" },
-  { name: "Apprendre à compter", href: "/games/ayla/game2" },
-  { name: "Compte et glisse le bon nombre", href: "/games/ayla/game3" },
-  { name: "Tracer les chiffres", href: "/games/ayla/game4" },
-  { name: "Écrire les chiffres", href: "/games/ayla/game5" },
+  { name: "Chante avec titounis: les chiffres", href: "/games/ayla/numbers/game1" },
+  { name: "Apprendre à compter", href: "/games/ayla/numbers/game2" },
+  { name: "Compte et glisse le bon nombre", href: "/games/ayla/numbers/game3" },
+  { name: "Tracer les chiffres", href: "/games/ayla/numbers/game4" },
+  { name: "Écrire les chiffres", href: "/games/ayla/numbers/game5" },
+
+  { name: "Chante avec titounis:l'alphabet", href: "/games/ayla/alphabetic/game1" },
+  { name: "Apprendre l'alphabet", href: "/games/ayla/alphabetic/game2" },
+  { name: "trouvez le bonne la lettre", href: "/games/ayla/alphabetic/game3" },
+  { name: "Tracer les lettres", href: "/games/ayla/alphabetic/game4" },
+  { name: "Écrire les lettres", href: "/games/ayla/alphabetic/game5" },
 ];
 
 const AylaContext = createContext<AylaContextValue | null>(null);

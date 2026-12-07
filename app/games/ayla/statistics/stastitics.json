@@ -1,0 +1,161 @@
+{
+  "monthLabel": "mei 2022",
+  "weekDays": ["M", "Di", "Wo", "Do", "V", "Za", "Zo"],
+  "defaultSelectedDay": 15,
+  "calendarWeeks": [
+    [
+      { "day": null, "status": "streak" },
+      { "day": null, "status": "streak" },
+      { "day": null, "status": "streak" },
+      { "day": null, "status": "streak" },
+      { "day": null, "status": "streak" },
+      { "day": null, "status": "streak" },
+      { "day": 1, "status": "streak" }
+    ],
+    [
+      { "day": 2, "status": "pinned" },
+      { "day": 3, "status": "normal" },
+      { "day": 4, "status": "normal" },
+      { "day": 5, "status": "normal" },
+      { "day": 6, "status": "normal" },
+      { "day": 7, "status": "normal" },
+      { "day": 8, "status": "normal" }
+    ],
+    [
+      { "day": 9, "status": "pinned" },
+      { "day": 10, "status": "normal" },
+      { "day": 11, "status": "normal" },
+      { "day": 12, "status": "normal" },
+      { "day": 13, "status": "pinned" },
+      { "day": 14, "status": "pinned" },
+      { "day": 15, "status": "pinned" }
+    ],
+    [
+      { "day": 16, "status": "streak" },
+      { "day": 17, "status": "streak" },
+      { "day": 18, "status": "streak" },
+      { "day": 19, "status": "streak" },
+      { "day": 20, "status": "streak" },
+      { "day": 21, "status": "streak" },
+      { "day": 22, "status": "streak" }
+    ],
+    [
+      { "day": 23, "status": "streak" },
+      { "day": 24, "status": "streak" },
+      { "day": 25, "status": "streak" },
+      { "day": 26, "status": "streak" },
+      { "day": 27, "status": "streak" },
+      { "day": 28, "status": "streak" },
+      { "day": 29, "status": "streak" }
+    ],
+    [
+      { "day": 30, "status": "normal" },
+      { "day": 31, "status": "normal" },
+      { "day": null, "status": "empty" },
+      { "day": null, "status": "empty" },
+      { "day": null, "status": "empty" },
+      { "day": null, "status": "empty" },
+      { "day": null, "status": "empty" }
+    ]
+  ],
+  "dailyStats": {
+    "default": {
+      "numbersModule": {
+        "badge": "module 1: LES CHIFFRES",
+        "gameTitle": "« Choisis le chiffre que tu entends »",
+        "items": [
+          { "value": "1", "mastered": true, "errors": 1, "successes": 5 },
+          { "value": "2", "mastered": true, "errors": 0, "successes": 4 },
+          { "value": "3", "mastered": true, "errors": 1, "successes": 6 },
+          { "value": "4", "mastered": true, "errors": 2, "successes": 5 },
+          { "value": "5", "mastered": false, "errors": 5, "successes": 2 },
+          { "value": "6", "mastered": false, "errors": 4, "successes": 1 },
+          { "value": "7", "mastered": true, "errors": 1, "successes": 4 },
+          { "value": "8", "mastered": false, "errors": 6, "successes": 2 },
+          { "value": "9", "mastered": false, "errors": 3, "successes": 1 }
+        ],
+        "defaultSelectedItem": "5"
+      },
+      "alphabetModule": {
+        "badge": "module 2: L'ALPHABET",
+        "gameTitle": "« Choisis la lettres que tu entends »",
+        "items": [
+          { "value": "A", "mastered": true, "errors": 1, "successes": 6 },
+          { "value": "C", "mastered": true, "errors": 0, "successes": 5 },
+          { "value": "B", "mastered": false, "errors": 5, "successes": 3 },
+          { "value": "D", "mastered": false, "errors": 4, "successes": 1 },
+          { "value": "E", "mastered": false, "errors": 3, "successes": 2 },
+          { "value": "F", "mastered": false, "errors": 5, "successes": 1 },
+          { "value": "G", "mastered": false, "errors": 4, "successes": 0 },
+          { "value": "H", "mastered": false, "errors": 6, "successes": 2 },
+          { "value": "I", "mastered": false, "errors": 3, "successes": 1 },
+          { "value": "J", "mastered": false, "errors": 4, "successes": 2 },
+          { "value": "K", "mastered": false, "errors": 5, "successes": 1 },
+          { "value": "L", "mastered": false, "errors": 3, "successes": 2 },
+          { "value": "M", "mastered": false, "errors": 4, "successes": 1 },
+          { "value": "N", "mastered": false, "errors": 5, "successes": 2 },
+          { "value": "O", "mastered": false, "errors": 2, "successes": 1 },
+          { "value": "P", "mastered": false, "errors": 4, "successes": 1 },
+          { "value": "Q", "mastered": false, "errors": 6, "successes": 0 },
+          { "value": "R", "mastered": false, "errors": 3, "successes": 1 }
+        ],
+        "defaultSelectedItem": "B",
+        "summary": {
+          "gameName": "« Organise les lettres de l'alphabet »",
+          "childName": "Aya",
+          "duration": "08 minutes",
+          "idealDuration": "8min"
+        }
+      }
+    },
+    "2": {
+      "numbersModule": {
+        "badge": "module 1: LES CHIFFRES",
+        "gameTitle": "« Choisis le chiffre que tu entends »",
+        "items": [
+          { "value": "1", "mastered": true, "errors": 0, "successes": 5 },
+          { "value": "2", "mastered": true, "errors": 1, "successes": 6 },
+          { "value": "3", "mastered": false, "errors": 4, "successes": 2 },
+          { "value": "4", "mastered": true, "errors": 1, "successes": 4 },
+          { "value": "5", "mastered": true, "errors": 1, "successes": 5 },
+          { "value": "6", "mastered": false, "errors": 5, "successes": 1 },
+          { "value": "7", "mastered": false, "errors": 3, "successes": 2 },
+          { "value": "8", "mastered": false, "errors": 4, "successes": 1 },
+          { "value": "9", "mastered": true, "errors": 1, "successes": 4 }
+        ],
+        "defaultSelectedItem": "3"
+      },
+      "alphabetModule": {
+        "badge": "module 2: L'ALPHABET",
+        "gameTitle": "« Choisis la lettres que tu entends »",
+        "items": [
+          { "value": "A", "mastered": true, "errors": 0, "successes": 5 },
+          { "value": "C", "mastered": false, "errors": 4, "successes": 2 },
+          { "value": "B", "mastered": true, "errors": 1, "successes": 5 },
+          { "value": "D", "mastered": false, "errors": 5, "successes": 1 },
+          { "value": "E", "mastered": true, "errors": 1, "successes": 4 },
+          { "value": "F", "mastered": false, "errors": 3, "successes": 2 },
+          { "value": "G", "mastered": false, "errors": 4, "successes": 1 },
+          { "value": "H", "mastered": false, "errors": 5, "successes": 2 },
+          { "value": "I", "mastered": true, "errors": 1, "successes": 4 },
+          { "value": "J", "mastered": false, "errors": 3, "successes": 1 },
+          { "value": "K", "mastered": false, "errors": 4, "successes": 2 },
+          { "value": "L", "mastered": false, "errors": 2, "successes": 1 },
+          { "value": "M", "mastered": false, "errors": 5, "successes": 2 },
+          { "value": "N", "mastered": false, "errors": 4, "successes": 1 },
+          { "value": "O", "mastered": true, "errors": 0, "successes": 5 },
+          { "value": "P", "mastered": false, "errors": 3, "successes": 1 },
+          { "value": "Q", "mastered": false, "errors": 5, "successes": 1 },
+          { "value": "R", "mastered": false, "errors": 4, "successes": 2 }
+        ],
+        "defaultSelectedItem": "C",
+        "summary": {
+          "gameName": "« Organise les lettres de l'alphabet »",
+          "childName": "Aya",
+          "duration": "11 minutes",
+          "idealDuration": "8min"
+        }
+      }
+    }
+  }
+}

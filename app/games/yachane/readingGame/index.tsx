@@ -65,7 +65,7 @@ export default function VocabularySentenceCycleScreen() {
     };
 
   useEffect(() => {
-    setStepPhase("presentation");
+      setStepPhase(currentCycle.keyWords.length === 0 ? "sentence" : "presentation");
     setPresentationIndex(0);
     setIsPresentationComplete(currentCycle.keyWords.length === 0);
     setVocabMatchedCount(0);

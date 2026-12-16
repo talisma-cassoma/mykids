@@ -178,6 +178,7 @@ const vocabularyIndex = useMemo(() => {
               { backgroundColor: Colors[mode].background}]}>
       <GameHeader
         gameDescription={gameTitle}
+        
         timer={{
           isActive: true,
           mode: "increasing",
@@ -203,6 +204,13 @@ const vocabularyIndex = useMemo(() => {
             avatarSvgName: "PrincessProfileAvatarSvg",
             startScreenRoute: "/games/ayla/StartScreen",
           }}
+           progressBar={{
+            isActive: true,
+            current: 10,
+            total: 20,
+          }}
+      />
+      <View style={{ height: 20 }}
       />
 
       <View style={styles.container}>

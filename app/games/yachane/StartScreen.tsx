@@ -104,7 +104,7 @@ export default function StartScreen() {
                             <View style={[styles.pillarWrapper, { transform: [{ translateX: 20 }], zIndex: isPillarActive(2) ? 10 : 1 }]}>
                                 <Pillar
                                     message="Lisons un texte"
-                                    link="/games/yachane/readingGame/voicerecog"
+                                    link="/games/yachane/readingGame"
                                     pillar="PillarCylinderSmSvg"
                                     status={isPillarActive(2) ? "clicked" : "idle"}
                                     onPress={() => setActivePillar(2)}

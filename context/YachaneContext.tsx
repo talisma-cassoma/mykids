@@ -143,10 +143,17 @@ export function YachaneProvider({ children }: Props) {
     });
 
     setGameVocabulary(vocab);
-    setSelectedVocaluries(vocab[0] ? [vocab[0]] : []);
+    setSelectedVocaluries((current) => {
+      const selectedIds = new Set(current.map((lesson) => lesson.id));
+      const retained = vocab.filter((lesson) => selectedIds.has(lesson.id));
+      return retained.length > 0 ? retained : vocab[0] ? [vocab[0]] : [];
+    });
     setGameText(texts);
-    setSelectedTexts(texts[0] ? [texts[0]] : []);
-    setCurrentGameText(selectedTexts[Math.floor(Math.random() * setSelectedTexts.length)]);
+    setSelectedTexts((current) => {
+      const selectedIds = new Set(current.map((text) => text.id));
+      const retained = texts.filter((text) => selectedIds.has(text.id));
+      return retained.length > 0 ? retained : texts[0] ? [texts[0]] : [];
+    });
     setCurrentGameVocabulary(
       [...selectedVocaluries].sort(() => 0.5 - Math.random()).slice(0, 10)
     );
@@ -228,6 +235,13 @@ export function YachaneProvider({ children }: Props) {
   useEffect(() => {
     init();
   }, []);
+
+  useEffect(() => {
+    setCurrentGameText((current) => {
+      const retained = selectedTexts.find((text) => text.id === current?.id);
+      return retained ?? selectedTexts[Math.floor(Math.random() * selectedTexts.length)] ?? null;
+    });
+  }, [selectedTexts]);
 
   return (
     <GameControlsContext.Provider

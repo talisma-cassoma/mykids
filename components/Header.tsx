@@ -70,6 +70,8 @@ export interface GameHeaderProps {
     };
     progressBar?: {
         isActive: boolean;
+        current?: number;
+        total?: number;
     };
     HealthPoints?: {
         isActive: boolean;
@@ -275,7 +277,14 @@ export function GameHeader({
                     gap: 20,
                 }}
             >
-                {progressBar && <ProgressBar />}
+                {progressBar &&
+                    React.createElement(
+                        ProgressBar as React.ComponentType<{
+                            current?: number;
+                            total?: number;
+                        }>,
+                        { current: progressBar.current, total: progressBar.total }
+                    )}
 
                 {playAndPauseButton?.isActive &&
                     playAndPauseButton.resumeStatus !== undefined &&

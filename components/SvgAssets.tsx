@@ -13,6 +13,11 @@ import testSvgModule from "@/assets/svg/pillar/collectibles/test.svg"
 import dinoBoyOnABookModule from "@/assets/svg/dino-boy-on-a-book.svg"
 import dinoBoyArabicBookModule from "@/assets/svg/dino-boy-arabic-book.svg"
 import HeartSvgModule from "@/assets/svg/heart.svg"
+import DinoBoyIdleSvgModule from "@/assets/svg/dino-boy-idle.svg"
+import DinoBoyIndicatingSvgModule from "@/assets/svg/dino-boy-indicating.svg"
+import DinoBoyRememberingSvgModule from "@/assets/svg/dino-boy-remembering.svg"
+import DinoBoyWavingSvgModule from "@/assets/svg/dino-boy-waving.svg"
+
 
 
 // Trata caso o SVG venha encapsulado em .default
@@ -31,6 +36,11 @@ const DinoBoyOnABookSvg = (dinoBoyOnABookModule as any).default || dinoBoyOnABoo
 const DinoBoyArabicBookSvg = (dinoBoyArabicBookModule as any).default || dinoBoyArabicBookModule
 const HeartSvg = (HeartSvgModule as any).default || HeartSvgModule;
 
+const DinoBoyIdleSvg = (DinoBoyIdleSvgModule as any).default || DinoBoyIdleSvgModule;
+const DinoBoyIndicatingSvg = (DinoBoyIndicatingSvgModule as any).default || DinoBoyIndicatingSvgModule;
+const DinoBoyRememberingSvg = (DinoBoyRememberingSvgModule as any).default || DinoBoyRememberingSvgModule;
+const DinoBoyWavingSvg = (DinoBoyWavingSvgModule as any).default || DinoBoyWavingSvgModule;
+
 
 export const Characters = {
     DinoPrincessSvg,
@@ -46,6 +56,10 @@ export const Characters = {
     DinoBoyOnABookSvg,
     DinoBoyArabicBookSvg,
     HeartSvg,
+    DinoBoyIdleSvg,
+    DinoBoyIndicatingSvg,
+    DinoBoyRememberingSvg,
+    DinoBoyWavingSvg
 };
 
 interface SvgAssetProps {

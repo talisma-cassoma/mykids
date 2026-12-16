@@ -8,7 +8,8 @@ config.transformer.babelTransformerPath = require.resolve(
 config.resolver.assetExts = config.resolver.assetExts.filter(
   (extension) => extension !== "svg"
 );
-config.resolver.assetExts.push("bin");
+config.resolver.assetExts.push("bin", "wav");
+//config.resolver.assetExts.push("bin");
 config.resolver.assetExts.push("wasm");
 config.resolver.sourceExts = [...config.resolver.sourceExts, "svg"];
 

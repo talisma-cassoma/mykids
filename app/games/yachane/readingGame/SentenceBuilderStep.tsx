@@ -7,7 +7,7 @@ import {
   View,
   useWindowDimensions,
 } from "react-native";
-import { IconChevronRight, IconVolume } from "@tabler/icons-react-native";
+import { IconVolume } from "@tabler/icons-react-native";
 import Animated, {
   useAnimatedRef,
   useSharedValue,
@@ -32,11 +32,6 @@ import {
 const LEGEND_MS_PER_CHAR = 52;
 const LEGEND_MIN_CHUNK_MS = 320;
 const TYPING_CHAR_MS = 32;
-const INTRO_TYPING_CHAR_MS = 36;
-const INTRO_SPOKEN_MESSAGE =
-  "Maintenant écrivons la phrase : tu peux organiser la phrase";
-const INTRO_DISPLAY_TEXT =
-  "Maintenant écrivons la phrase :\ntu peux organiser la phrase";
 
 interface SlotRect {
   x: number;
@@ -121,7 +116,6 @@ export function SentenceBuilderStep({
   const { speak, stop } = useSpeech();
   const { width, height } = useWindowDimensions();
   const isTablet = Math.min(width, height) >= 600;
-  const introMascotSize = isTablet ? 210 : 155;
   const mascotSize = isTablet ? 230 : 185;
 
   const { flatItems, groupBlocks } = useMemo(
@@ -138,9 +132,6 @@ export function SentenceBuilderStep({
     () => flatItems.map((item) => item.arabicChunk).join(" "),
     [flatItems]
   );
-
-  const [hasAcceptedIntro, setHasAcceptedIntro] = useState<boolean>(false);
-  const [typedIntroText, setTypedIntroText] = useState<string>("");
 
   const [availableWords, setAvailableWords] = useState<string[]>(() =>
     shuffleArray(flatItems.map((item) => item.arabicChunk))
@@ -161,13 +152,12 @@ export function SentenceBuilderStep({
   const [legendArabic, setLegendArabic] = useState<string | null>(null);
   const [legendFrench, setLegendFrench] = useState<string | null>(null);
 
-  const isDragLocked = !hasAcceptedIntro || isSpeakingChunk || isTypingRealSense;
+  const isDragLocked = isSpeakingChunk || isTypingRealSense;
 
   const sentenceContainerRef = useRef<View | null>(null);
   const wrongFeedbackTimeoutsRef = useRef<
     Record<string, ReturnType<typeof setTimeout>>
   >({});
-  const introRunIdRef = useRef<number>(0);
   const speechRunIdRef = useRef<number>(0);
   const typingRunIdRef = useRef<number>(0);
   const lastSpokenGroupRef = useRef<number>(-1);
@@ -180,14 +170,9 @@ export function SentenceBuilderStep({
   }, [isDragLocked, onInteractionLockChange]);
 
   useEffect(() => {
-    introRunIdRef.current += 1;
     speechRunIdRef.current += 1;
     typingRunIdRef.current += 1;
     stop();
-
-    const isEmpty = flatItems.length === 0;
-    setHasAcceptedIntro(isEmpty);
-    setTypedIntroText("");
 
     setIsSpeakingChunk(false);
     setIsTypingRealSense(false);
@@ -208,7 +193,6 @@ export function SentenceBuilderStep({
 
   useEffect(() => {
     return () => {
-      introRunIdRef.current += 1;
       speechRunIdRef.current += 1;
       typingRunIdRef.current += 1;
       stop();
@@ -216,39 +200,6 @@ export function SentenceBuilderStep({
         clearTimeout(timerId);
       });
     };
-  }, [stop]);
-
-  useEffect(() => {
-    if (hasAcceptedIntro || flatItems.length === 0) return;
-
-    const runId = ++introRunIdRef.current;
-    const introLegend = legendFrench ?? "";
-    setTypedIntroText("");
-    void speak(`${INTRO_SPOKEN_MESSAGE} : ${introLegend}`, "fr-FR").catch(() => {});
-
-    void (async () => {
-      let current = "";
-      for (let i = 0; i < introLegend.length; i++) {
-        if (introRunIdRef.current !== runId) return;
-        current += introLegend[i];
-        setTypedIntroText(current);
-        await waitMs(INTRO_TYPING_CHAR_MS);
-      }
-    })();
-
-    return () => {
-      if (introRunIdRef.current === runId) {
-        introRunIdRef.current += 1;
-      }
-    };
-  }, [hasAcceptedIntro, flatItems.length, speak]);
-
-  const handleConfirmIntro = useCallback(() => {
-    introRunIdRef.current += 1;
-    speechRunIdRef.current += 1;
-    stop();
-    setTypedIntroText(INTRO_DISPLAY_TEXT);
-    setHasAcceptedIntro(true);
   }, [stop]);
 
   const currentExpectedSlotIndex = useMemo(() => {
@@ -400,7 +351,6 @@ export function SentenceBuilderStep({
 
   const speakCurrentGroup = useCallback(async () => {
     if (
-      !hasAcceptedIntro ||
       hasFinishedSentence ||
       !currentGroupBlock ||
       isTypingRealSense
@@ -410,7 +360,6 @@ export function SentenceBuilderStep({
     await speakGroupWithChunkLegends(currentGroupBlock);
   }, [
     currentGroupBlock,
-    hasAcceptedIntro,
     hasFinishedSentence,
     isTypingRealSense,
     speakGroupWithChunkLegends,
@@ -418,7 +367,6 @@ export function SentenceBuilderStep({
 
   useEffect(() => {
     if (
-      !hasAcceptedIntro ||
       hasFinishedSentence ||
       !currentGroupBlock ||
       isTypingRealSense
@@ -431,7 +379,6 @@ export function SentenceBuilderStep({
     void speakGroupWithChunkLegends(currentGroupBlock);
   }, [
     currentGroupBlock,
-    hasAcceptedIntro,
     hasFinishedSentence,
     isTypingRealSense,
     speakGroupWithChunkLegends,
@@ -520,7 +467,7 @@ export function SentenceBuilderStep({
       setActiveDragWord(null);
       setHoveredSlotIndex(null);
 
-      if (!hasAcceptedIntro || hasFinishedSentence) {
+      if (hasFinishedSentence) {
         setResetVersions((prev) => ({
           ...prev,
           [draggedWord]: (prev[draggedWord] ?? 0) + 1,
@@ -591,7 +538,6 @@ export function SentenceBuilderStep({
       finishSentenceStep,
       flatItems,
       groupBlocks,
-      hasAcceptedIntro,
       hasFinishedSentence,
       isDraggingFlag,
       onMistake,
@@ -604,7 +550,7 @@ export function SentenceBuilderStep({
 
   const handleRemovePlacedWord = useCallback(
     (slotIndex: number) => {
-      if (!hasAcceptedIntro || hasFinishedSentence || isTypingRealSense) return;
+      if (hasFinishedSentence || isTypingRealSense) return;
       const wordToReturn = placedBySlot[slotIndex];
       if (!wordToReturn) return;
 
@@ -642,7 +588,6 @@ export function SentenceBuilderStep({
     [
       flatItems.length,
       groupBlocks,
-      hasAcceptedIntro,
       hasFinishedSentence,
       isTypingRealSense,
       placedBySlot,
@@ -797,46 +742,6 @@ export function SentenceBuilderStep({
 }
 
 const styles = StyleSheet.create({
-  introStage: {
-    flex: 1,
-    width: "100%",
-    justifyContent: "center",
-    alignItems: "center",
-    paddingHorizontal: 16,
-  },
-  introRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 16,
-    width: "100%",
-  },
-  introTextColumn: {
-    flex: 1,
-    maxWidth: 420,
-    alignItems: "flex-start",
-    gap: 16,
-  },
-  introText: {
-    fontSize: 18,
-    fontWeight: "700",
-    color: "#4A4843",
-    lineHeight: 26,
-  },
-  advanceButton: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 6,
-    backgroundColor: "#2E9E4B",
-    paddingVertical: 10,
-    paddingHorizontal: 22,
-    borderRadius: 20,
-  },
-  advanceButtonText: {
-    color: "#FFFFFF",
-    fontSize: 14,
-    fontWeight: "700",
-  },
   gameBody: {
     flex: 1,
     width: "100%",

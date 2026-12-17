@@ -308,7 +308,7 @@ export default function StartScreen() {
                 >
                   <Pillar
                     message="Que le jeu commence!"
-                    //link="/games/ayla/EndScreen"
+                    link="/games/ayla/ShapeGame"
                     pillar="PillarCylinderLgSvg"
                     collectibles="TrophySvg"
                     status={isPillarActive("m2", 5) ? "clicked" : "idle"}

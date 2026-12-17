@@ -131,7 +131,7 @@ export default function StartScreen() {
                             <View style={[styles.pillarWrapper, { transform: [{ translateX: 10 }], zIndex: isPillarActive(4) ? 10 : 1 }]}>
                                 <Pillar
                                     message="verifions les points"
-                                    //link="/games/ayla/EndScreen"
+                                    // link="/games/yachane/ShapeGame"
                                     pillar="PillarCylinderLgSvg"
                                     collectibles='TrophySvg'
                                     status={isPillarActive(4) ? "clicked" : "idle"}

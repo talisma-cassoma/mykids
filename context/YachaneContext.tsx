@@ -124,18 +124,24 @@ export function YachaneProvider({ children }: Props) {
       }
 
       if (lesson.type === "text") {
-        const pair = Object.entries(wordPairs).find(
-          ([_, p]: any) => p.lessonId === lessonId
+        const textPairs = Object.entries(wordPairs)
+          .filter(([_, pair]: any) => pair.lessonId === lessonId)
+          .map(([_, pair]: any) => pair);
+        const pair = textPairs.find(
+          (p: any) =>
+            typeof p.ar === "string" &&
+            p.ar.trim() &&
+            typeof p.fr === "string" &&
+            p.fr.trim()
         );
 
         if (pair) {
-          const [_, p]: any = pair;
           texts.push({
             id: lessonId,
             title: lesson.lessonTitle,
             content: {
-              arabic_text: p.ar,
-              french_translation: p.fr,
+              arabic_text: pair.ar.trim(),
+              french_translation: pair.fr.trim(),
             },
           });
         }
@@ -146,7 +152,15 @@ export function YachaneProvider({ children }: Props) {
     setSelectedVocaluries((current) => {
       const selectedIds = new Set(current.map((lesson) => lesson.id));
       const retained = vocab.filter((lesson) => selectedIds.has(lesson.id));
-      return retained.length > 0 ? retained : vocab[0] ? [vocab[0]] : [];
+      const nextSelection = retained.length > 0 ? retained : vocab[0] ? [vocab[0]] : [];
+
+      setCurrentGameVocabulary(
+        [...nextSelection]
+          .sort(() => 0.5 - Math.random())
+          .slice(0, 10)
+      );
+
+      return nextSelection;
     });
     setGameText(texts);
     setSelectedTexts((current) => {
@@ -154,9 +168,6 @@ export function YachaneProvider({ children }: Props) {
       const retained = texts.filter((text) => selectedIds.has(text.id));
       return retained.length > 0 ? retained : texts[0] ? [texts[0]] : [];
     });
-    setCurrentGameVocabulary(
-      [...selectedVocaluries].sort(() => 0.5 - Math.random()).slice(0, 10)
-    );
   }
 
   function addWordPair(lessonId: string, fr: string, ar: string) {

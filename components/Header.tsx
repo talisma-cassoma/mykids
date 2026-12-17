@@ -217,7 +217,6 @@ export function GameHeader({
                 <ScrollView
                     horizontal
                     showsHorizontalScrollIndicator={false}
-                    style={s.statsAndControlsContainer}
                     contentContainerStyle={s.statsAndControlsContent}
                 >
                     {/* Trophies */}
@@ -410,12 +409,11 @@ const s = StyleSheet.create({
     statsAndControlsContainer: {
         flex: 1,
         marginHorizontal: 8,
-        justifyContent: "center",
-        alignItems: "center",
     },
     statsAndControlsContent: {
         flexDirection: "row",
         alignItems: "center",
+        marginHorizontal: "auto",
         gap: 16,
         paddingHorizontal: 4,
     },

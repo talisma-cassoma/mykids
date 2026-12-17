@@ -1,6 +1,6 @@
 import { StyleSheet } from "react-native";
 import type { GameStage as VocabularyStage, GameText } from "@/types";
-import { normalizeArabic } from "@/utils/lessons";
+import { normalizeArabic, splitIntoSentences } from "@/utils/lessons";
 
 export interface KeyWordPair {
   id: string;
@@ -40,12 +40,6 @@ export interface GroupBlockMeta {
 
 export const INITIAL_HEALTH_POINTS = 5;
 
-function splitIntoPhrases(text: string): string[] {
-  return (
-    text.match(/[^،,؛;:.!?؟]+[،,؛;:.!?؟]*/g)?.map((phrase) => phrase.trim()).filter(Boolean) ?? []
-  );
-}
-
 export function buildSentenceCycles(
   texts: GameText[],
   vocabulary: VocabularyStage[]
@@ -53,10 +47,13 @@ export function buildSentenceCycles(
   const vocabularyPairs = vocabulary.flatMap((lesson) => lesson.wordPairs);
 
   return texts.flatMap((text) => {
-    const arabicPhrases = splitIntoPhrases(text.content.arabic_text);
-    const frenchPhrases = splitIntoPhrases(text.content.french_translation);
+    const sentencePairs = splitIntoSentences(
+      text.content.arabic_text,
+      text.content.french_translation
+    );
 
-    return arabicPhrases.map((phrase, phraseIndex) => {
+    return sentencePairs.map((sentencePair, phraseIndex) => {
+      const phrase = sentencePair.arabic;
       const arabicWords = phrase.split(/\s+/).filter(Boolean);
       const normalizedTextWords = new Set(arabicWords.map(normalizeArabic));
       const selectedPairs = vocabularyPairs
@@ -86,7 +83,7 @@ export function buildSentenceCycles(
         chunkFrenchTranslations: [
           arabicWords.map((word) => frenchByArabic.get(normalizeArabic(word)) ?? ""),
         ],
-        groupRealSenseTranslations: [[frenchPhrases[phraseIndex] ?? ""]],
+        groupRealSenseTranslations: [[sentencePair.french]],
       };
     });
   });
@@ -94,6 +91,45 @@ export function buildSentenceCycles(
 
 export function shuffleArray<T>(items: T[]): T[] {
   return [...items].sort(() => Math.random() - 0.5);
+}
+
+export async function logSentenceTranslation(cycle: SentenceCycleItem): Promise<void> {
+  if (cycle.id === "empty") return;
+
+  const arabicSentence = cycle.arabicChunkGroups
+    .flat()
+    .join(" ")
+    .trim();
+  const frenchSentence = cycle.groupRealSenseTranslations
+    .flat()
+    .join(" ")
+    .trim();
+  const chunks = cycle.arabicChunkGroups.flatMap((group, groupIndex) =>
+    group.map((arabic, chunkIndex) => ({
+      arabic,
+      french: cycle.chunkFrenchTranslations[groupIndex]?.[chunkIndex] ?? "",
+    }))
+  );
+
+  const baseUrl = process.env.EXPO_PUBLIC_BASE_URL?.replace(/\/$/, "") ?? "";
+
+  try {
+    await fetch(`${baseUrl}/api/reading/translation`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        record: {
+          id: cycle.id,
+          title: cycle.title,
+          arabicSentence,
+          frenchSentence,
+          chunks,
+        },
+      }),
+    });
+  } catch {
+    // Logging is diagnostic and must never interrupt the game.
+  }
 }
 
 export function waitMs(ms: number): Promise<void> {

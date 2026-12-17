@@ -15,6 +15,7 @@ import { VocabStep } from "./VocabStep";
 import {
   INITIAL_HEALTH_POINTS,
   buildSentenceCycles,
+  logSentenceTranslation,
   StepPhase,
 } from "./gameTypes";
 
@@ -65,7 +66,11 @@ export default function VocabularySentenceCycleScreen() {
     };
 
   useEffect(() => {
-      setStepPhase(currentCycle.keyWords.length === 0 ? "sentence" : "presentation");
+    if (typeof __DEV__ !== "undefined" && __DEV__) {
+      void logSentenceTranslation(currentCycle);
+    }
+
+    setStepPhase(currentCycle.keyWords.length === 0 ? "sentence" : "presentation");
     setPresentationIndex(0);
     setIsPresentationComplete(currentCycle.keyWords.length === 0);
     setVocabMatchedCount(0);
@@ -187,7 +192,6 @@ export default function VocabularySentenceCycleScreen() {
   return (
     <GestureHandlerRootView style={styles.rootView}>
       <ThemedSafeAreaView
-        lightColor="#F6F3E7"
         darkColor="#1E1D1D"
         style={styles.safeArea}
       >
@@ -212,7 +216,7 @@ export default function VocabularySentenceCycleScreen() {
           }}
           trophiesCount={5}
           coinsCount={4}
-          settingsRoute="/games/ayla/settings/SettingsScreen"
+          settingsRoute="/games/yachane/settings/SettingsScreen"
           scoringRoute="/games/yachane/EndScreen"
           currentProfile={{
             name: "Dino",

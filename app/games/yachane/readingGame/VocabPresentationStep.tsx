@@ -198,7 +198,7 @@ export function VocabPresentationStep({
         /* Tela inicial antes de "D'accord": sem palavras, mascote Idle + botão D'accord */
         <View style={styles.introStage}>
           {/* <ThemedText style={styles.introText}>{INTRO_MESSAGE}</ThemedText> */}
-          <View style={styles.introRow}>
+          <View style={styles.introColumn}>
              <TouchableOpacity
               activeOpacity={0.85}
               onPress={handleConfirmIntro}
@@ -215,21 +215,6 @@ export function VocabPresentationStep({
       ) : (
         /* Apresentação automática das palavras após "D'accord" */
         <>
-          <View style={styles.audioRow}>
-            <TouchableOpacity
-              activeOpacity={0.8}
-              onPress={handleManualReplay}
-              style={[styles.audioButton, { borderColor: Colors[mode].text }]}
-            >
-              <IconVolume size={26} color={Colors[mode].text} strokeWidth={2} />
-            </TouchableOpacity>
-            {/* <ThemedText style={styles.promptText}>
-              {hasShownAllWords
-                ? "Tous les mots ont été présentés. Appuie sur Continuer."
-                : `Répétition ${Math.max(repeatCount, 1)} / 3`}
-            </ThemedText> */}
-          </View>
-
           <View style={styles.stageRow}>
             <View style={styles.wordColumn}>
               <View style={styles.arabicBox}>
@@ -294,8 +279,8 @@ const styles = StyleSheet.create({
     textAlign: "center",
     lineHeight: 26,
   },
-  introRow: {
-    flexDirection: "row",
+  introColumn: {
+    flexDirection: "column",
     alignItems: "center",
     justifyContent: "center",
     gap: 18,

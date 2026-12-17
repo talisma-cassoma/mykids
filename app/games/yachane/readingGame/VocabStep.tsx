@@ -196,7 +196,7 @@ export function VocabStep({
       <View style={styles.introStage}>
         {/* <ThemedText style={styles.introText}>{INTRO_MESSAGE}</ThemedText> */}
 
-        <View style={styles.introRow}>
+        <View style={styles.introColumn}>
           <TouchableOpacity
             activeOpacity={0.85}
             onPress={handleConfirmIntro}
@@ -259,8 +259,8 @@ const styles = StyleSheet.create({
     textAlign: "center",
     lineHeight: 26,
   },
-  introRow: {
-    flexDirection: "row",
+  introColumn: {
+    flexDirection: "column",
     alignItems: "center",
     justifyContent: "center",
     gap: 18,

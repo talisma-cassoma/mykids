@@ -283,7 +283,7 @@ export function SentenceBuilderStep({
           setLegendArabic(chunkText);
           setLegendFrench(chunkMeaning || null);
 
-          const speakPromise = speak(chunkText, "ar-SA").catch(() => {});
+          const speakPromise = speak(chunkText, "ar-SA").catch(() => { });
           const charCount = Math.max(1, chunkText.replace(/\s+/g, "").length);
           const minHoldMs = Math.max(
             LEGEND_MIN_CHUNK_MS,
@@ -315,7 +315,7 @@ export function SentenceBuilderStep({
       setIsSpeakingChunk(true);
 
       try {
-        await speak(message, "fr-FR").catch(() => {});
+        await speak(message, "fr-FR").catch(() => { });
       } finally {
         if (speechRunIdRef.current === runId) {
           setIsSpeakingChunk(false);
@@ -337,7 +337,7 @@ export function SentenceBuilderStep({
       setIsSpeakingChunk(true);
 
       try {
-        await speak(fullText, "ar-SA").catch(() => {});
+        await speak(fullText, "ar-SA").catch(() => { });
       } finally {
         if (speechRunIdRef.current === runId) {
           setLegendArabic(null);
@@ -495,12 +495,12 @@ export function SentenceBuilderStep({
         const groupBlock = groupBlocks[expectedItem.groupIndex];
         const isGroupComplete = groupBlock
           ? Array.from(
-              {
-                length:
-                  groupBlock.endFlatIndex - groupBlock.startFlatIndex + 1,
-              },
-              (_, offset) => groupBlock.startFlatIndex + offset
-            ).every((slotIdx) => Boolean(nextPlaced[slotIdx]))
+            {
+              length:
+                groupBlock.endFlatIndex - groupBlock.startFlatIndex + 1,
+            },
+            (_, offset) => groupBlock.startFlatIndex + offset
+          ).every((slotIdx) => Boolean(nextPlaced[slotIdx]))
           : false;
 
         const isEntireSentenceComplete =
@@ -600,25 +600,11 @@ export function SentenceBuilderStep({
     <DropProvider>
       <View ref={dragBoundsRef} collapsable={false} style={styles.gameBody}>
         {/* Cabeçalho com botão de áudio e instrução */}
-        <View style={styles.headerRow}>
-          <TouchableOpacity
-            activeOpacity={0.8}
-            disabled={isDragLocked}
-            onPress={() => void speakCurrentGroup()}
-            style={[
-              styles.recouterButton,
-              isDragLocked && styles.recouterButtonDisabled,
-            ]}
-          >
-            <IconVolume size={26} color={Colors[mode].text} strokeWidth={1.8} />
-            <ThemedText style={styles.recouterText}>recouter</ThemedText>
-          </TouchableOpacity>
-        </View>
 
         {/* Área principal lado a lado: Drag & Drop à esquerda + DinoBoyIndicatingSvg à direita */}
         <View style={styles.splitStageRow}>
           <View style={styles.dndColumn}>
-            <View style={styles.legendContainer}>
+            {/* <View style={styles.legendContainer}>
               {legendArabic ? (
                 <View style={styles.legendPill}>
                   <ThemedText style={styles.legendArabicText}>
@@ -631,12 +617,21 @@ export function SentenceBuilderStep({
                   ) : null}
                 </View>
               ) : null}
-            </View>
+            </View> */}
 
             <View style={styles.translationBuilderCard}>
-              <ThemedText style={styles.translationBuilderText}>
-                {displayedRealSenseText}
-              </ThemedText>
+              <TouchableOpacity
+                activeOpacity={0.8}
+                disabled={isDragLocked}
+                onPress={() => void speakCurrentGroup()}
+                style={[
+                  isDragLocked && styles.recouterButtonDisabled,
+                ]}
+              >
+                <ThemedText style={styles.translationBuilderText}>
+                  {displayedRealSenseText}
+                </ThemedText>
+              </TouchableOpacity>
             </View>
 
             <View
@@ -844,11 +839,13 @@ const styles = StyleSheet.create({
     marginBottom: 2,
   },
   translationBuilderText: {
-    fontSize: 14,
-    lineHeight: 20,
-    fontWeight: "800",
+    fontSize: 30,
+    lineHeight: 44,
+    fontWeight: "700",
+    flexWrap: "wrap",
     color: "#6C7A68",
     textAlign: "center",
+    maxWidth:350
   },
   sentenceDropArea: {
     width: "100%",
@@ -915,7 +912,7 @@ const styles = StyleSheet.create({
   },
   wordBankContainer: {
     width: "100%",
-    flexDirection: "row",
+    flexDirection: "row-reverse",
     flexWrap: "wrap",
     justifyContent: "center",
     alignItems: "center",

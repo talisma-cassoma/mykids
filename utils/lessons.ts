@@ -183,7 +183,7 @@ export const gameText: GameText[] = [
     title: "la chatte de Sara",
     content: {
       arabic_text: "لسارة قطة لطيفة، تحبها كثيرًا، وتقدم لها الطعام بانتظام، وتعتني بصحتها. وبعد مدة لاحظت سارة أن قطتها أصبحت تأخذ الطعام وتختفي بسرعة، دون أن تتناول منه شيئًا. قررت سارة أن تكتشف السرّ. وعندما حان وقت الطعام، قدمت لقطتها سمكة؛ فأخذتها، وانطلقت كالسهم تعدو. تبعتها سارة، وهي تتجه نحو مكان مهجور، فرأتها تضع السمكة أمام قطة أخرى، ولدت حديثًا قطيطات. تعجبت سارة، وأصبحت منذ ذلك اليوم، تقدم لقطتها مزيدًا من الطعام.",
-      french_translation: "Sara a une gentille chatte qu’elle aime beaucoup. Elle lui donne régulièrement de la nourriture et prend soin de sa santé. Après quelque temps, Sara remarqua que sa chatte prenait la nourriture et disparaissait rapidement sans rien manger. Sara décida de découvrir le secret. Quand l’heure du repas arriva, elle donna un poisson à sa chatte ; celle-ci le prit et partit en courant comme une flèche. Sara la suivit vers un endroit abandonné et la vit poser le poisson devant une autre chatte qui venait de mettre bas à de petits chatons. Sara fut étonnée, et depuis ce jour-là, elle donna davantage de nourriture à sa chatte.",
+      french_translation: "Sarah possède une adorable chatte qu'elle aime beaucoup ; elle la nourrit régulièrement et veille à sa santé. Au bout d'un certain temps, Sarah remarque que sa chatte prend sa nourriture et disparaît rapidement, sans en manger la moindre bouchée. Intriguée, Sarah décide de percer ce mystère. À l'heure du repas, elle offre un poisson à sa chatte ; celle-ci s'en saisit aussitôt et s'élance comme une flèche. Sarah la suit jusqu'à un endroit désert et la voit déposer le poisson devant une autre chatte, qui vient tout juste de mettre bas. Émerveillée, Sarah décide, dès ce jour-là, de donner davantage de nourriture à sa chatte.",
     }
 
   },
@@ -272,22 +272,20 @@ export function sentenceToText(
 }
 
 export function splitIntoSentences(arabic: string, french: string) {
-  // Dividir estritamente por ponto final (.)
-  const arabicSentences = arabic
-    .split('.')
-    .map(s => s.trim())
-    .filter(Boolean);
+  const splitSentences = (text: string) =>
+    text
+      .match(/[^.!?؟]+(?:[.!?؟]+|$)/g)
+      ?.map((sentence) => sentence.trim())
+      .filter(Boolean) ?? [];
 
-  const frenchSentences = french
-    .split('.')
-    .map(s => s.trim())
-    .filter(Boolean);
+  const arabicSentences = splitSentences(arabic);
+  const frenchSentences = splitSentences(french);
+  const sentenceCount = Math.max(arabicSentences.length, frenchSentences.length);
 
-  // Mapeia garantindo o alinhamento correto das frases
-  return arabicSentences.map((ar, index) => ({
-    arabic: ar + '.', // Readiciona o ponto para manter a pontuação original
-    french: frenchSentences[index] ? frenchSentences[index] + '.' : "",
-  }));
+  return Array.from({ length: sentenceCount }, (_, index) => ({
+    arabic: arabicSentences[index] ?? "",
+    french: frenchSentences[index] ?? "",
+  })).filter((pair) => pair.arabic || pair.french);
 }
 
 export const normalizeArabic = (text: string) => {

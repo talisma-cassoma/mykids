@@ -1,0 +1,16 @@
+CYCLE_ID: 17966886700290.6237194224636878-phrase-1
+TITLE: la chatte de Sara (1)
+ARABIC_SENTENCE: لسارة قطة لطيفة، تحبها كثيرًا، وتقدم لها الطعام بانتظام، وتعتني بصحتها.
+FRENCH_SENTENCE: Sara a une gentille chatte qu’elle aime beaucoup.
+CHUNK_PAIRS:
+  1. AR: لسارة | FR: 
+  2. AR: قطة | FR: Chat
+  3. AR: لطيفة، | FR: 
+  4. AR: تحبها | FR: 
+  5. AR: كثيرًا، | FR: 
+  6. AR: وتقدم | FR: 
+  7. AR: لها | FR: 
+  8. AR: الطعام | FR: 
+  9. AR: بانتظام، | FR: 
+  10. AR: وتعتني | FR: 
+  11. AR: بصحتها. | FR: 

@@ -12,7 +12,7 @@ interface ReadingMascotProps {
 export function ReadingMascot({ name, style }: ReadingMascotProps) {
     const { width, height } = useWindowDimensions();
     const isTablet = Math.min(width, height) >= 600;
-    const mascotSize = isTablet ? 260 : 185;
+    const mascotSize = isTablet ? 360 : 185;
   
   return (
     <View style={[styles.container, style]}>

@@ -7,7 +7,7 @@ import {
 } from "react-native";
 import { IconChevronRight, IconVolume } from "@tabler/icons-react-native";
 
-import { SvgAsset } from "@/components/SvgAssets";
+import { ReadingMascot } from "./ReadingMascot";
 import { ThemedText } from "@/components/ThemedText";
 import { Colors } from "@/constants/Colors";
 import { useYachane } from "@/context/YachaneContext";
@@ -209,13 +209,7 @@ export function VocabPresentationStep({
               </ThemedText>
               <IconChevronRight size={18} color="#FFFFFF" strokeWidth={2.4} />
             </TouchableOpacity>
-            <View style={styles.mascotBox}>
-              <SvgAsset
-                name="DinoBoyIdleSvg"
-                width={mascotSize}
-                height={mascotSize}
-              />
-            </View>
+            <ReadingMascot name="DinoBoyIdleSvg" />
           </View>
         </View>
       ) : (
@@ -255,13 +249,10 @@ export function VocabPresentationStep({
               </ThemedText>
             </View>
 
-            <View style={styles.mascotBox}>
-              <SvgAsset
-                name="DinoBoyIndicatingSvg"
-                width={mascotSize}
-                height={mascotSize}
-              />
-            </View>
+            <ReadingMascot
+              name="DinoBoyIndicatingSvg"
+
+            />
           </View>
 
           {/* <View style={styles.statusSlot}>
@@ -373,10 +364,6 @@ const styles = StyleSheet.create({
   },
   frenchTextTablet: {
     fontSize: 26,
-  },
-  mascotBox: {
-    alignItems: "center",
-    justifyContent: "center",
   },
   statusSlot: {
     minHeight: 36,

@@ -15,7 +15,7 @@ import Animated, {
 } from "react-native-reanimated";
 import { DropProvider, Draggable, Droppable } from "react-native-reanimated-dnd";
 
-import { SvgAsset } from "@/components/SvgAssets";
+import { ReadingMascot } from "./ReadingMascot";
 import { ThemedText } from "@/components/ThemedText";
 import { Colors } from "@/constants/Colors";
 import { useYachane } from "@/context/YachaneContext";
@@ -122,7 +122,7 @@ export function SentenceBuilderStep({
   const { width, height } = useWindowDimensions();
   const isTablet = Math.min(width, height) >= 600;
   const introMascotSize = isTablet ? 210 : 155;
-  const activeMascotSize = isTablet ? 185 : 130;
+  const mascotSize = isTablet ? 230 : 185;
 
   const { flatItems, groupBlocks } = useMemo(
     () =>
@@ -272,18 +272,14 @@ export function SentenceBuilderStep({
 
   const currentGroupBlock = groupBlocks[activeGroupIndex];
 
-  const displayedRealSenseText = useMemo(() => {
-    const typedClauses = groupBlocks
-      .map((g) => completedRealSenseByGroup[g.groupIndex] ?? "")
-      .filter(Boolean);
-
-    if (typedClauses.length === 0) {
-      return "...";
-    }
-
-    const joined = typedClauses.join(" ");
-    return hasFinishedSentence ? joined : `${joined} ...`;
-  }, [completedRealSenseByGroup, groupBlocks, hasFinishedSentence]);
+  const displayedRealSenseText = useMemo(
+    () =>
+      groupBlocks
+        .map((g) => g.realSenseText.trim())
+        .filter(Boolean)
+        .join(" "),
+    [groupBlocks]
+  );
 
   const typeGroupRealSense = useCallback(
     async (groupBlock: GroupBlockMeta) => {
@@ -655,37 +651,6 @@ export function SentenceBuilderStep({
 
   if (flatItems.length === 0) return null;
 
-  if (!hasAcceptedIntro) {
-    return (
-      <View style={styles.introStage}>
-        <View style={styles.introRow}>
-          <View style={styles.introTextColumn}>
-            <ThemedText style={styles.introText}>{typedIntroText}</ThemedText>
-
-            <TouchableOpacity
-              activeOpacity={0.85}
-              onPress={handleConfirmIntro}
-              style={styles.advanceButton}
-            >
-              <ThemedText style={styles.advanceButtonText}>
-                D&apos;accord
-              </ThemedText>
-              <IconChevronRight size={18} color="#FFFFFF" strokeWidth={2.4} />
-            </TouchableOpacity>
-          </View>
-
-          <View style={styles.mascotBox}>
-            <SvgAsset
-              name="DinoBoyIdleSvg"
-              width={introMascotSize}
-              height={introMascotSize}
-            />
-          </View>
-        </View>
-      </View>
-    );
-  }
-
   return (
     <DropProvider>
       <View ref={dragBoundsRef} collapsable={false} style={styles.gameBody}>
@@ -703,10 +668,6 @@ export function SentenceBuilderStep({
             <IconVolume size={26} color={Colors[mode].text} strokeWidth={1.8} />
             <ThemedText style={styles.recouterText}>recouter</ThemedText>
           </TouchableOpacity>
-
-          <ThemedText style={styles.instructionText}>
-            reorgainsez la phrase
-          </ThemedText>
         </View>
 
         {/* Área principal lado a lado: Drag & Drop à esquerda + DinoBoyIndicatingSvg à direita */}
@@ -728,9 +689,6 @@ export function SentenceBuilderStep({
             </View>
 
             <View style={styles.translationBuilderCard}>
-              <ThemedText style={styles.translationBuilderLabel}>
-                Sens de la phrase
-              </ThemedText>
               <ThemedText style={styles.translationBuilderText}>
                 {displayedRealSenseText}
               </ThemedText>
@@ -829,13 +787,9 @@ export function SentenceBuilderStep({
             </View>
           </View>
 
-          <View style={styles.mascotSideBox}>
-            <SvgAsset
-              name="DinoBoyIndicatingSvg"
-              width={activeMascotSize}
-              height={activeMascotSize}
-            />
-          </View>
+          <ReadingMascot
+            name="DinoBoyIndicatingSvg"
+          />
         </View>
       </View>
     </DropProvider>
@@ -882,10 +836,6 @@ const styles = StyleSheet.create({
     color: "#FFFFFF",
     fontSize: 14,
     fontWeight: "700",
-  },
-  mascotBox: {
-    alignItems: "center",
-    justifyContent: "center",
   },
   gameBody: {
     flex: 1,
@@ -944,10 +894,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     paddingVertical: 4,
   },
-  mascotSideBox: {
-    alignItems: "center",
-    justifyContent: "center",
-  },
   legendContainer: {
     minHeight: 46,
     justifyContent: "center",
@@ -979,10 +925,6 @@ const styles = StyleSheet.create({
   translationBuilderCard: {
     width: "100%",
     minHeight: 54,
-    borderRadius: 12,
-    borderWidth: 1.2,
-    borderColor: "#D6D1C4",
-    backgroundColor: "#FBF9F2",
     paddingHorizontal: 12,
     paddingVertical: 7,
     justifyContent: "center",
@@ -999,8 +941,8 @@ const styles = StyleSheet.create({
   translationBuilderText: {
     fontSize: 14,
     lineHeight: 20,
-    fontWeight: "600",
-    color: "#1F291F",
+    fontWeight: "800",
+    color: "#6C7A68",
     textAlign: "center",
   },
   sentenceDropArea: {

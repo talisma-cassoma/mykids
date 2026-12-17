@@ -10,6 +10,7 @@ import {
     Animated,
     StyleProp,
     ViewStyle,
+    ScrollView,
 } from "react-native";
 import { ThemedView } from "./ThemedView";
 import { ThemedText } from "./ThemedText";
@@ -212,7 +213,13 @@ export function GameHeader({
                 </TouchableOpacity>
 
                 {/* Central Stats & Controls */}
-                <View style={s.statsAndControlsContainer}>
+                {/* Central Stats & Controls */}
+                <ScrollView
+                    horizontal
+                    showsHorizontalScrollIndicator={false}
+                    style={s.statsAndControlsContainer}
+                    contentContainerStyle={s.statsAndControlsContent}
+                >
                     {/* Trophies */}
                     <PopBounce triggerKey={trophiesCount} style={s.statItem}>
                         <SvgAsset name="TrophySvg" width={32.19} height={25.5} />
@@ -222,7 +229,6 @@ export function GameHeader({
                     {/* Coins */}
                     <TouchableOpacity
                         onPress={() => router.replace(scoringRoute as any)}
-                        style={s.statItem}
                     >
                         <PopBounce triggerKey={currentCoins} style={s.statItem}>
                             <SvgAsset name="CoinSvg" width={32} height={32} />
@@ -245,7 +251,7 @@ export function GameHeader({
 
                     {/* Theme Toggle */}
                     <ThemeToggleButton />
-                </View>
+                </ScrollView>
 
                 {/* Right Avatar (Other Profile / Switch Target) */}
                 <TouchableOpacity
@@ -265,6 +271,14 @@ export function GameHeader({
                 </TouchableOpacity>
             </ThemedView>
 
+            {progressBar &&
+                React.createElement(
+                    ProgressBar as React.ComponentType<{
+                        current?: number;
+                        total?: number;
+                    }>,
+                    { current: progressBar.current, total: progressBar.total }
+                )}
             <View
                 style={{
                     flexDirection: "row-reverse",
@@ -277,15 +291,6 @@ export function GameHeader({
                     gap: 20,
                 }}
             >
-                {progressBar &&
-                    React.createElement(
-                        ProgressBar as React.ComponentType<{
-                            current?: number;
-                            total?: number;
-                        }>,
-                        { current: progressBar.current, total: progressBar.total }
-                    )}
-
                 {playAndPauseButton?.isActive &&
                     playAndPauseButton.resumeStatus !== undefined &&
                     playAndPauseButton.onToggle !== undefined && (
@@ -379,6 +384,7 @@ const s = StyleSheet.create({
         width: "100%",
         flexDirection: "column",
         alignItems: "center",
+        gap:12,
     },
     headerBar: {
         flexDirection: "row",
@@ -402,9 +408,14 @@ const s = StyleSheet.create({
         justifyContent: "center",
     },
     statsAndControlsContainer: {
+        flex: 1,
+        marginHorizontal: 8,
+    },
+    statsAndControlsContent: {
         flexDirection: "row",
         alignItems: "center",
         gap: 16,
+        paddingHorizontal: 4,
     },
     statItem: {
         flexDirection: "row",

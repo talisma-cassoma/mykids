@@ -8,7 +8,7 @@ import {
 } from "react-native";
 import { IconChevronRight } from "@tabler/icons-react-native";
 
-import { SvgAsset } from "@/components/SvgAssets";
+import { ReadingMascot } from "./ReadingMascot";
 import { ThemedText } from "@/components/ThemedText";
 import { Colors } from "@/constants/Colors";
 import { useYachane } from "@/context/YachaneContext";
@@ -37,7 +37,7 @@ export function VocabStep({
   const { speak, stop } = useSpeech();
   const { width, height } = useWindowDimensions();
   const isTablet = Math.min(width, height) >= 600;
-  const mascotSize = isTablet ? 190 : 135;
+  const mascotSize = isTablet ? 230 : 185;
 
   const [hasAcceptedIntro, setHasAcceptedIntro] = useState<boolean>(false);
   const [leftWords, setLeftWords] = useState<KeyWordPair[]>(() => keyWords);
@@ -208,13 +208,7 @@ export function VocabStep({
             <IconChevronRight size={18} color="#FFFFFF" strokeWidth={2.4} />
           </TouchableOpacity>
 
-          <View style={styles.mascotBox}>
-            <SvgAsset
-              name="DinoBoyIdleSvg"
-              width={mascotSize}
-              height={mascotSize}
-            />
-          </View>
+          <ReadingMascot name="DinoBoyIdleSvg"/>
         </View>
       </View>
     );
@@ -241,13 +235,9 @@ export function VocabStep({
             style={styles.vocabColumnList}
           />
         </View>
-        <View style={styles.rememberMascotBox}>
-          <SvgAsset
-            name="DinoBoyRememberingSvg"
-            width={mascotSize}
-            height={mascotSize}
-          />
-        </View>
+        <ReadingMascot
+          name="DinoBoyRememberingSvg"
+        />
       </View>
     </View>
   );
@@ -289,10 +279,6 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: "700",
   },
-  mascotBox: {
-    alignItems: "center",
-    justifyContent: "center",
-  },
   vocabContainer: {
     flex: 1,
     width: "100%",
@@ -314,14 +300,12 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     gap: 0,
   },
-  rememberMascotBox: {
-    alignItems: "center",
-    justifyContent: "center",
-  },
   vocabListsRow: {
     flex: 1,
     height: "100%",
     maxWidth: 400,
+    justifyContent: "center",
+    alignItems: "center",
     flexDirection: "row",
     gap: 12,
   },

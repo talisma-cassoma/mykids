@@ -410,6 +410,8 @@ const s = StyleSheet.create({
     statsAndControlsContainer: {
         flex: 1,
         marginHorizontal: 8,
+        justifyContent: "center",
+        alignItems: "center",
     },
     statsAndControlsContent: {
         flexDirection: "row",

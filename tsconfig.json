@@ -1,7 +1,10 @@
 {
   "extends": "expo/tsconfig.base",
   "compilerOptions": {
-     "moduleResolution": "bundler",
+    "types": [
+      "node"
+    ],
+    "moduleResolution": "bundler",
     "skipLibCheck": true,
     "strict": true,
     "paths": {

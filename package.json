@@ -90,6 +90,7 @@
   "devDependencies": {
     "@babel/core": "^7.25.2",
     "@types/jest": "^29.5.12",
+    "@types/node": "^26.6.12",
     "@types/react": "~19.2.10",
     "@types/react-test-renderer": "^18.3.0",
     "drizzle-kit": "^1.0.0-rc.5",

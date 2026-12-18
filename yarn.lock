@@ -4370,6 +4370,11 @@ expo-system-ui@~55.0.22:
     "@react-native/normalize-colors" "0.83.10"
     debug "^4.3.2"
 
+expo-translate-text@^0.5.0:
+  version "0.5.0"
+  resolved "https://registry.yarnpkg.com/expo-translate-text/-/expo-translate-text-0.5.0.tgz#6fd05107af94f3ff539f34b3b9750e2f7a3910e2"
+  integrity sha512-nlkneI9284MJFTzetMbtbP3OpBtzU6dI2HQlIGwYKGHo7eAWA+8FPSa74k2aK0cajQnmSGgxK2TO3ovJE7ggrA==
+
 expo-updates-interface@~55.1.6:
   version "55.1.6"
   resolved "https://registry.yarnpkg.com/expo-updates-interface/-/expo-updates-interface-55.1.6.tgz#18a806d65a28229ed4a7f920fceb9dda678c5c09"

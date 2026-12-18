@@ -271,15 +271,18 @@ export function sentenceToText(
     .join(" ");
 }
 
-export function splitIntoSentences(arabic: string, french: string) {
-  const splitSentences = (text: string) =>
+export function splitTextIntoSentences(text: string): string[] {
+  return (
     text
       .match(/[^.!?؟]+(?:[.!?؟]+|$)/g)
       ?.map((sentence) => sentence.trim())
-      .filter(Boolean) ?? [];
+      .filter(Boolean) ?? []
+  );
+}
 
-  const arabicSentences = splitSentences(arabic);
-  const frenchSentences = splitSentences(french);
+export function splitIntoSentences(arabic: string, french: string) {
+  const arabicSentences = splitTextIntoSentences(arabic);
+  const frenchSentences = splitTextIntoSentences(french);
   const sentenceCount = Math.max(arabicSentences.length, frenchSentences.length);
 
   return Array.from({ length: sentenceCount }, (_, index) => ({

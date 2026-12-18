@@ -1,7 +1,7 @@
-CYCLE_ID: 17966886700290.6237194224636878-phrase-1
+CYCLE_ID: 17975791972020.08303170449017339-phrase-1
 TITLE: la chatte de Sara (1)
 ARABIC_SENTENCE: لسارة قطة لطيفة، تحبها كثيرًا، وتقدم لها الطعام بانتظام، وتعتني بصحتها.
-FRENCH_SENTENCE: Sara a une gentille chatte qu’elle aime beaucoup.
+FRENCH_SENTENCE: Sarah possède une adorable chatte qu'elle aime beaucoup ; elle la nourrit régulièrement et veille à sa santé.
 CHUNK_PAIRS:
   1. AR: لسارة | FR: 
   2. AR: قطة | FR: Chat
@@ -14,3 +14,92 @@ CHUNK_PAIRS:
   9. AR: بانتظام، | FR: 
   10. AR: وتعتني | FR: 
   11. AR: بصحتها. | FR: 
+
+CYCLE_ID: 17975791972020.08303170449017339-phrase-2
+TITLE: la chatte de Sara (2)
+ARABIC_SENTENCE: وبعد مدة لاحظت سارة أن قطتها أصبحت تأخذ الطعام وتختفي بسرعة، دون أن تتناول منه شيئًا.
+FRENCH_SENTENCE: Au bout d'un certain temps, Sarah remarque que sa chatte prend sa nourriture et disparaît rapidement, sans en manger la moindre bouchée.
+CHUNK_PAIRS:
+  1. AR: وبعد | FR: 
+  2. AR: مدة | FR: 
+  3. AR: لاحظت | FR: 
+  4. AR: سارة | FR: 
+  5. AR: أن | FR: 
+  6. AR: قطتها | FR: 
+  7. AR: أصبحت | FR: 
+  8. AR: تأخذ | FR: 
+  9. AR: الطعام | FR: 
+  10. AR: وتختفي | FR: 
+  11. AR: بسرعة، | FR: 
+  12. AR: دون | FR: 
+  13. AR: أن | FR: 
+  14. AR: تتناول | FR: 
+  15. AR: منه | FR: 
+  16. AR: شيئًا. | FR: 
+
+CYCLE_ID: 17975791972020.08303170449017339-phrase-3
+TITLE: la chatte de Sara (3)
+ARABIC_SENTENCE: قررت سارة أن تكتشف السرّ.
+FRENCH_SENTENCE: Intriguée, Sarah décide de percer ce mystère.
+CHUNK_PAIRS:
+  1. AR: قررت | FR: 
+  2. AR: سارة | FR: 
+  3. AR: أن | FR: 
+  4. AR: تكتشف | FR: 
+  5. AR: السرّ. | FR: 
+
+CYCLE_ID: 17975791972020.08303170449017339-phrase-4
+TITLE: la chatte de Sara (4)
+ARABIC_SENTENCE: وعندما حان وقت الطعام، قدمت لقطتها سمكة؛ فأخذتها، وانطلقت كالسهم تعدو.
+FRENCH_SENTENCE: À l'heure du repas, elle offre un poisson à sa chatte ; celle-ci s'en saisit aussitôt et s'élance comme une flèche.
+CHUNK_PAIRS:
+  1. AR: وعندما | FR: 
+  2. AR: حان | FR: 
+  3. AR: وقت | FR: 
+  4. AR: الطعام، | FR: 
+  5. AR: قدمت | FR: 
+  6. AR: لقطتها | FR: 
+  7. AR: سمكة؛ | FR: 
+  8. AR: فأخذتها، | FR: 
+  9. AR: وانطلقت | FR: 
+  10. AR: كالسهم | FR: 
+  11. AR: تعدو. | FR: 
+
+CYCLE_ID: 17975791972020.08303170449017339-phrase-5
+TITLE: la chatte de Sara (5)
+ARABIC_SENTENCE: تبعتها سارة، وهي تتجه نحو مكان مهجور، فرأتها تضع السمكة أمام قطة أخرى، ولدت حديثًا قطيطات.
+FRENCH_SENTENCE: Sarah la suit jusqu'à un endroit désert et la voit déposer le poisson devant une autre chatte, qui vient tout juste de mettre bas.
+CHUNK_PAIRS:
+  1. AR: تبعتها | FR: 
+  2. AR: سارة، | FR: 
+  3. AR: وهي | FR: 
+  4. AR: تتجه | FR: 
+  5. AR: نحو | FR: 
+  6. AR: مكان | FR: 
+  7. AR: مهجور، | FR: 
+  8. AR: فرأتها | FR: 
+  9. AR: تضع | FR: 
+  10. AR: السمكة | FR: 
+  11. AR: أمام | FR: 
+  12. AR: قطة | FR: Chat
+  13. AR: أخرى، | FR: 
+  14. AR: ولدت | FR: 
+  15. AR: حديثًا | FR: 
+  16. AR: قطيطات. | FR: 
+
+CYCLE_ID: 17975791972020.08303170449017339-phrase-6
+TITLE: la chatte de Sara (6)
+ARABIC_SENTENCE: تعجبت سارة، وأصبحت منذ ذلك اليوم، تقدم لقطتها مزيدًا من الطعام.
+FRENCH_SENTENCE: Émerveillée, Sarah décide, dès ce jour-là, de donner davantage de nourriture à sa chatte.
+CHUNK_PAIRS:
+  1. AR: تعجبت | FR: 
+  2. AR: سارة، | FR: 
+  3. AR: وأصبحت | FR: 
+  4. AR: منذ | FR: 
+  5. AR: ذلك | FR: 
+  6. AR: اليوم، | FR: 
+  7. AR: تقدم | FR: 
+  8. AR: لقطتها | FR: 
+  9. AR: مزيدًا | FR: 
+  10. AR: من | FR: 
+  11. AR: الطعام. | FR: 

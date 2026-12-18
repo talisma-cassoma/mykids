@@ -15,7 +15,7 @@ import { VocabStep } from "./VocabStep";
 import {
   INITIAL_HEALTH_POINTS,
   buildSentenceCycles,
-  logSentenceTranslation,
+  logSentenceTranslations,
   StepPhase,
 } from "./gameTypes";
 
@@ -65,12 +65,8 @@ export default function VocabularySentenceCycleScreen() {
       groupRealSenseTranslations: [],
     };
 
-  useEffect(() => {
-    if (typeof __DEV__ !== "undefined" && __DEV__) {
-      void logSentenceTranslation(currentCycle);
-    }
-
-    setStepPhase(currentCycle.keyWords.length === 0 ? "sentence" : "presentation");
+    useEffect(() => {
+      setStepPhase(currentCycle.keyWords.length === 0 ? "sentence" : "presentation");
     setPresentationIndex(0);
     setIsPresentationComplete(currentCycle.keyWords.length === 0);
     setVocabMatchedCount(0);
@@ -78,7 +74,13 @@ export default function VocabularySentenceCycleScreen() {
     setIsVocabComplete(currentCycle.keyWords.length === 0);
     setIsSentenceComplete(false);
     setIsSentenceLocked(false);
-  }, [currentCycle]);
+  }, [currentCycle, sentenceCycles]);
+
+  useEffect(() => {
+    if (typeof __DEV__ !== "undefined" && __DEV__) {
+      void logSentenceTranslations(sentenceCycles);
+    }
+  }, [sentenceCycles]);
 
   useEffect(() => {
     if (isAllCyclesComplete) return;

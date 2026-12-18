@@ -50,7 +50,7 @@ export function buildSentenceCycles(
     const sentencePairs = splitIntoSentences(
       text.content.arabic_text,
       text.content.french_translation
-    );
+    ).filter((pair) => pair.arabic);
 
     return sentencePairs.map((sentencePair, phraseIndex) => {
       const phrase = sentencePair.arabic;
@@ -93,42 +93,39 @@ export function shuffleArray<T>(items: T[]): T[] {
   return [...items].sort(() => Math.random() - 0.5);
 }
 
-export async function logSentenceTranslation(cycle: SentenceCycleItem): Promise<void> {
-  if (cycle.id === "empty") return;
-
-  const arabicSentence = cycle.arabicChunkGroups
-    .flat()
-    .join(" ")
-    .trim();
-  const frenchSentence = cycle.groupRealSenseTranslations
-    .flat()
-    .join(" ")
-    .trim();
-  const chunks = cycle.arabicChunkGroups.flatMap((group, groupIndex) =>
-    group.map((arabic, chunkIndex) => ({
-      arabic,
-      french: cycle.chunkFrenchTranslations[groupIndex]?.[chunkIndex] ?? "",
-    }))
-  );
+export async function logSentenceTranslations(
+  cycles: SentenceCycleItem[]
+): Promise<void> {
+  const records = cycles
+    .filter((cycle) => cycle.id !== "empty")
+    .map((cycle) => ({
+      id: cycle.id,
+      title: cycle.title,
+      arabicSentence: cycle.arabicChunkGroups.flat().join(" ").trim(),
+      frenchSentence: cycle.groupRealSenseTranslations.flat().join(" ").trim(),
+      chunks: cycle.arabicChunkGroups.flatMap((group, groupIndex) =>
+        group.map((arabic, chunkIndex) => ({
+          arabic,
+          french: cycle.chunkFrenchTranslations[groupIndex]?.[chunkIndex] ?? "",
+        }))
+      ),
+    }));
 
   const baseUrl = process.env.EXPO_PUBLIC_BASE_URL?.replace(/\/$/, "") ?? "";
 
   try {
-    await fetch(`${baseUrl}/api/reading/translation`, {
+    const response = await fetch(`${baseUrl}/api/reading/translation`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        record: {
-          id: cycle.id,
-          title: cycle.title,
-          arabicSentence,
-          frenchSentence,
-          chunks,
-        },
+        records,
       }),
     });
-  } catch {
-    // Logging is diagnostic and must never interrupt the game.
+    if (!response.ok) {
+      console.error("Could not save reading-game translation log", response.status);
+    }
+  } catch (error) {
+    console.error("Could not save reading-game translation log", error);
   }
 }
 

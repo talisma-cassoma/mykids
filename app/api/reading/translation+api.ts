@@ -1,4 +1,4 @@
-import { appendFile, readFile, writeFile } from "node:fs/promises";
+import { writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
 interface ChunkPair {
@@ -44,24 +44,35 @@ export async function POST(request: Request) {
       return Response.json({ ok: true, reset: true });
     }
 
-    const record = body.record as TranslationRecord | undefined;
+    const records = body.records as TranslationRecord[] | undefined;
     if (
-      !record?.id ||
-      typeof record.arabicSentence !== "string" ||
-      typeof record.frenchSentence !== "string"
+      !Array.isArray(records) ||
+      records.some(
+        (record) =>
+          !record?.id ||
+          typeof record.title !== "string" ||
+          typeof record.arabicSentence !== "string" ||
+          typeof record.frenchSentence !== "string" ||
+          !Array.isArray(record.chunks) ||
+          record.chunks.some(
+            (chunk) =>
+              typeof chunk?.arabic !== "string" ||
+              typeof chunk?.french !== "string"
+          )
+      )
     ) {
-      return Response.json({ ok: false, error: "Invalid translation record" }, { status: 400 });
+      return Response.json(
+        { ok: false, error: "Invalid translation records" },
+        { status: 400 }
+      );
     }
 
-    const existing = await readFile(TRANSLATION_FILE, "utf8").catch(() => "");
-    const cycleMarker = `CYCLE_ID: ${record.id}`;
-
-    if (existing.includes(cycleMarker)) {
-      return Response.json({ ok: true, added: false });
-    }
-
-    await appendFile(TRANSLATION_FILE, formatRecord(record), "utf8");
-    return Response.json({ ok: true, added: true, file: TRANSLATION_FILE });
+    await writeFile(
+      TRANSLATION_FILE,
+      records.map(formatRecord).join("\n"),
+      "utf8"
+    );
+    return Response.json({ ok: true, count: records.length, file: TRANSLATION_FILE });
   } catch (error) {
     return Response.json(
       { ok: false, error: error instanceof Error ? error.message : String(error) },
